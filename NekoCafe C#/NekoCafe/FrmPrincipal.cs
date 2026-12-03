@@ -1,0 +1,115 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
+
+namespace NekoCafe 
+{
+
+    public partial class FrmPrincipal : Form
+    {
+        public FrmPrincipal()
+        {
+            InitializeComponent();
+            this.IsMdiContainer = true;
+        }
+
+        private void FrmPrincipal_Load(object sender, EventArgs e)
+        {
+            lblBienvenida.Text = "Bienvenido, " + Sesion.UsuarioActual.NombreCompleto +
+                                 " (" + Sesion.UsuarioActual.Rol + ")";
+
+            mnuAdministracion.Visible = Sesion.EsAdmin;
+        }
+
+        private void AbrirFormulario<T>() where T : Form, new()
+        {
+            // Si ya está abierto, solo se trae al frente
+            foreach (Form f in this.MdiChildren)
+            {
+                if (f is T)
+                {
+                    f.BringToFront();
+                    return;
+                }
+            }
+
+            // Cierra los demás formularios abiertos
+            foreach (Form f in this.MdiChildren)
+            {
+                f.Close();
+            }
+
+            var frm = new T();
+            frm.MdiParent = this;
+            frm.Show();
+        }
+
+
+        private void mnuInventario_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario<FrmInventario>();
+        }
+
+        private void mnuGatos_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario<FrmGatos>();
+        }
+
+        private void mnuClientes_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario<FrmClientes>();
+        }
+
+        private void mnuAdopciones_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario<FrmAdopciones>();
+        }
+
+        private void mnuReservas_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario<FrmReservas>();
+        }
+
+        private void mnuUsuarios_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario<FrmUsuarios>();
+        }
+
+        private void mnuBitacora_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario<FrmBitacora>();
+        }
+
+
+
+        private void mnuCerrarSesion_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("¿Cerrar sesión?", "Confirmar",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                new BitacoraBD().Registrar("LOGOUT", "Principal",
+                    "Cierre de sesión de " + Sesion.UsuarioActual.NombreUsuario);
+                Sesion.Cerrar();
+                Application.Restart();
+            }
+        }
+
+        private void mnuSalir_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("¿Salir del sistema?", "Confirmar",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+        }
+
+        private void menuStrip2_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
+        }
+    }
+}

@@ -1,0 +1,301 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\frmusuarios.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\frmusuarios.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\frmreservas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\frmreservas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\frmprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\frmprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\frmlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\frmgatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\frmgatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\frminventario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\frminventario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\frmclientes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\frmclientes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\frmbitacora.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\frmbitacora.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\frmadopciones.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\frmadopciones.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\adopcion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\adopcion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\nekocafe.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\nekocafe.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\frmgatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\frmgatos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\raza.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\raza.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\razabd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\razabd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\gatobd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\gatobd.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\frmusuarios.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\frmusuarios.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|c:\\users\\ucord\\downloads\\nekocafe_unido_3\\nekocafe_unido\\nekocafe\\frmprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2DC2FC5B-BB21-B503-64AC-5FDB3F8EC545}|NekoCafe\\NekoCafe.csproj|solutionrelative:nekocafe\\frmprincipal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "FrmUsuarios.cs",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmUsuarios.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\FrmUsuarios.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmUsuarios.cs",
+              "RelativeToolTip": "NekoCafe\\FrmUsuarios.cs",
+              "ViewState": "AgIAAOIAAAAAAAAAAAA2wPwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T08:31:51.258Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FrmLogin.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmLogin.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\FrmLogin.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmLogin.cs [Dise\u00F1o]",
+              "RelativeToolTip": "NekoCafe\\FrmLogin.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T05:59:41.206Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FrmPrincipal.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmPrincipal.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\FrmPrincipal.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmPrincipal.cs [Dise\u00F1o]",
+              "RelativeToolTip": "NekoCafe\\FrmPrincipal.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T05:59:55.448Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FrmReservas.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmReservas.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\FrmReservas.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmReservas.cs [Dise\u00F1o]",
+              "RelativeToolTip": "NekoCafe\\FrmReservas.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T08:22:35.66Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FrmUsuarios.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmUsuarios.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\FrmUsuarios.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmUsuarios.cs [Dise\u00F1o]",
+              "RelativeToolTip": "NekoCafe\\FrmUsuarios.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T08:22:38.608Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FrmGatos.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmGatos.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\FrmGatos.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmGatos.cs [Dise\u00F1o]",
+              "RelativeToolTip": "NekoCafe\\FrmGatos.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T05:59:08.311Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "FrmInventario.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmInventario.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\FrmInventario.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmInventario.cs [Dise\u00F1o]",
+              "RelativeToolTip": "NekoCafe\\FrmInventario.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T09:23:33.399Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "FrmClientes.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmClientes.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\FrmClientes.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmClientes.cs [Dise\u00F1o]",
+              "RelativeToolTip": "NekoCafe\\FrmClientes.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T08:14:29.088Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "FrmBitacora.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmBitacora.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\FrmBitacora.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmBitacora.cs [Dise\u00F1o]",
+              "RelativeToolTip": "NekoCafe\\FrmBitacora.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T05:58:41.569Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "FrmAdopciones.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmAdopciones.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\FrmAdopciones.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmAdopciones.cs [Dise\u00F1o]",
+              "RelativeToolTip": "NekoCafe\\FrmAdopciones.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T07:41:49.31Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Adopcion.cs",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\Adopcion.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\Adopcion.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\Adopcion.cs",
+              "RelativeToolTip": "NekoCafe\\Adopcion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T09:21:55.369Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "NekoCafe",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\NekoCafe.csproj",
+              "RelativeDocumentMoniker": "NekoCafe\\NekoCafe.csproj",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\NekoCafe.csproj",
+              "RelativeToolTip": "NekoCafe\\NekoCafe.csproj",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAowBwAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-11-12T09:17:22.524Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "RazaBD.cs",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\RazaBD.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\RazaBD.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\RazaBD.cs",
+              "RelativeToolTip": "NekoCafe\\RazaBD.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T08:49:14.295Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Raza.cs",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\Raza.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\Raza.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\Raza.cs",
+              "RelativeToolTip": "NekoCafe\\Raza.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T08:49:15.708Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "GatoBD.cs",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\GatoBD.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\GatoBD.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\GatoBD.cs",
+              "RelativeToolTip": "NekoCafe\\GatoBD.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T09:00:38.829Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "FrmGatos.cs",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmGatos.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\FrmGatos.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmGatos.cs",
+              "RelativeToolTip": "NekoCafe\\FrmGatos.cs",
+              "ViewState": "AgIAAG0BAAAAAAAAAAAmwH0BAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T08:34:38.581Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "FrmPrincipal.cs",
+              "DocumentMoniker": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmPrincipal.cs",
+              "RelativeDocumentMoniker": "NekoCafe\\FrmPrincipal.cs",
+              "ToolTip": "C:\\Users\\ucord\\Downloads\\NekoCafe_unido_3\\NekoCafe_unido\\NekoCafe\\FrmPrincipal.cs",
+              "RelativeToolTip": "NekoCafe\\FrmPrincipal.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAgwBAAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T08:40:54.451Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
