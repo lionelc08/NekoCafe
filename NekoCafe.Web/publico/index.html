@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neko Cafe · Café, gatos y adopción</title>
+  
+  <style type="text/css">@font-face {font-family:'Alegreya';font-style:normal;font-weight:700;src:url(/cf-fonts/v/alegreya/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Alegreya';font-style:normal;font-weight:700;src:url(/cf-fonts/v/alegreya/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Alegreya';font-style:normal;font-weight:700;src:url(/cf-fonts/v/alegreya/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Alegreya';font-style:normal;font-weight:700;src:url(/cf-fonts/v/alegreya/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Alegreya';font-style:normal;font-weight:700;src:url(/cf-fonts/v/alegreya/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Alegreya';font-style:normal;font-weight:700;src:url(/cf-fonts/v/alegreya/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Alegreya';font-style:normal;font-weight:700;src:url(/cf-fonts/v/alegreya/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Alegreya';font-style:normal;font-weight:800;src:url(/cf-fonts/v/alegreya/5.2.8/greek-ext/wght/normal.woff2);unicode-range:U+1F00-1FFF;font-display:swap;}@font-face {font-family:'Alegreya';font-style:normal;font-weight:800;src:url(/cf-fonts/v/alegreya/5.2.8/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Alegreya';font-style:normal;font-weight:800;src:url(/cf-fonts/v/alegreya/5.2.8/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Alegreya';font-style:normal;font-weight:800;src:url(/cf-fonts/v/alegreya/5.2.8/greek/wght/normal.woff2);unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;font-display:swap;}@font-face {font-family:'Alegreya';font-style:normal;font-weight:800;src:url(/cf-fonts/v/alegreya/5.2.8/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Alegreya';font-style:normal;font-weight:800;src:url(/cf-fonts/v/alegreya/5.2.8/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Alegreya';font-style:normal;font-weight:800;src:url(/cf-fonts/v/alegreya/5.2.8/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:400;src:url(/cf-fonts/v/nunito/5.2.7/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:400;src:url(/cf-fonts/v/nunito/5.2.7/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:400;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:400;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:400;src:url(/cf-fonts/v/nunito/5.2.7/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:600;src:url(/cf-fonts/v/nunito/5.2.7/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/latin-ext/wght/normal.woff2);unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}@font-face {font-family:'Nunito';font-style:normal;font-weight:700;src:url(/cf-fonts/v/nunito/5.2.7/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}</style>
+  <link rel="stylesheet" href="css/publico.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="contenedor nav__inner">
+      <a href="#inicio" class="logo"><span class="pata pata--rosa pata--sm"></span>Neko Cafe</a>
+      <button class="nav__toggle" aria-label="Abrir menú" id="navToggle">☰</button>
+      <nav class="nav__links" id="navLinks">
+        <a href="#gatos">Gatos</a>
+        <a href="#menu">Menú</a>
+        <a href="#match">Match</a>
+        <a href="#reservas">Reservas</a>
+        <a href="../admin/index.html" class="btn btn--borde btn--sm">Ingresar</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero contenedor" id="inicio">
+    <div class="hero__patas" aria-hidden="true">
+      <span class="pata pata--rosa"></span>
+      <span class="pata pata--gris"></span>
+      <span class="pata pata--negra"></span>
+    </div>
+    <div>
+      <p class="eyebrow">Café · Gatos · Adopción</p>
+      <h1>Neko Cafe</h1>
+      <p class="hero__texto">Un café tranquilo donde los gatos son los dueños del lugar.<br>
+        Tómate algo, hazte amigo de uno y, si hay química, llévatelo a casa.</p>
+      <div class="hero__acciones">
+        <a href="#gatos" class="btn btn--rosa">Ver gatos en adopción</a>
+        <a href="#match" class="btn btn--borde">Hacer el Match</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion contenedor" id="gatos">
+    <div class="seccion__head">
+      <h2>Gatos en adopción</h2>
+      <select id="filtroRaza" class="campo campo--inline" aria-label="Filtrar por raza">
+        <option value="">Todas las razas</option>
+      </select>
+    </div>
+    <p class="chip oculto" id="avisoDemo">Datos de ejemplo: la API no está disponible en este momento.</p>
+    <div class="grid" id="gridGatos"></div>
+  </section>
+
+  <section class="seccion seccion--rosa" id="menu">
+    <div class="contenedor">
+      <h2>Nuestro menú</h2>
+      <p class="sub">Los precios se actualizan desde el mismo inventario del café.</p>
+      <div id="listaMenu"></div>
+    </div>
+  </section>
+
+  <section class="seccion contenedor" id="match">
+    <h2>Match de adopción</h2>
+    <p class="sub">Responde 3 preguntas y te decimos qué gatos van mejor contigo.</p>
+    <div class="match">
+      <form id="formMatch" class="card">
+        <label>¿Prefieres alguna raza?
+          <select class="campo" name="idRazaPreferida" id="matchRaza">
+            <option value="">Me da igual</option>
+          </select>
+        </label>
+        <label>¿Prefieres hembra o macho?
+          <select class="campo" name="sexoPreferido">
+            <option value="">Me da igual</option>
+            <option value="H">Hembra</option>
+            <option value="M">Macho</option>
+          </select>
+        </label>
+        <label>¿Qué edad te gustaría?
+          <select class="campo" name="etapaEdad">
+            <option value="Cualquiera">Me da igual</option>
+            <option value="Cachorro">Cachorro (menos de 1 año)</option>
+            <option value="Joven">Joven (1 a 3 años)</option>
+            <option value="Adulto">Adulto (más de 3 años)</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>¿Cómo es tu hogar?</legend>
+          <label class="check"><input type="checkbox" name="tieneOtrosGatos"> Ya tengo otros gatos</label>
+          <label class="check"><input type="checkbox" name="hayNinosEnCasa"> Hay niños en casa</label>
+          <label class="check"><input type="checkbox" name="buscaCalma"> Busco un gato tranquilo</label>
+        </fieldset>
+        <button class="btn btn--rosa btn--full" type="submit">Encontrar mi match</button>
+      </form>
+      <div id="resultadoMatch" class="match__resultado">
+        <div class="vacio">
+          <span class="pata pata--rosa"></span>
+          <p>Tus gatos compatibles aparecerán aquí.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--rosa" id="reservas">
+    <div class="contenedor reserva">
+      <div>
+        <h2>Reserva tu visita</h2>
+        <p>Elige el día y la hora y te guardamos un lugar cerca de los gatos.<br>
+          Recuerda lavarte las manos al entrar.</p>
+      </div>
+      <form id="formReserva" class="card" novalidate>
+        <label>Nombre<input class="campo" name="nombre" placeholder="Tu nombre" maxlength="100" required></label>
+        <div class="fila">
+          <label>Cédula<input class="campo" name="cedula" placeholder="8-123-4567" maxlength="20" required></label>
+          <label>Teléfono<input class="campo" name="telefono" placeholder="6000-0000" maxlength="20"></label>
+        </div>
+        <label>Correo<input class="campo" type="email" name="correo" placeholder="tu@correo.com" maxlength="100"></label>
+        <div class="fila">
+          <label>Fecha<input class="campo" type="date" name="fecha" required></label>
+          <label>Hora<input class="campo" type="time" name="hora" min="09:00" max="20:00" required></label>
+        </div>
+        <label>Personas
+          <select class="campo" name="cantidadPersonas">
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+          </select>
+        </label>
+        <button class="btn btn--rosa btn--full" type="submit">Reservar</button>
+        <p class="mensaje" id="msgReserva" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="gato-asoma" aria-hidden="true"><div class="gato-asoma__cabeza"></div></div>
+  <footer class="footer">
+    <strong>Neko Cafe</strong>
+    <p>Sitio público · Proyecto Final UTP</p>
+  </footer>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__caja card" role="dialog" aria-modal="true">
+      <button class="modal__cerrar" id="cerrarModal" aria-label="Cerrar">×</button>
+      <div id="modalContenido"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/publico.js"></script>
+</body>
+</html>
