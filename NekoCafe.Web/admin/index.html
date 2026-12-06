@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neko Cafe · Panel Administrativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- ================= VISTA LOGIN ================= -->
+  <main id="vista-login" class="login">
+    <section class="card login__card">
+      <div class="login__marca">
+        <span class="pata pata--rosa"></span>
+        <h1>Neko Cafe</h1>
+        <p class="sub">Panel Administrativo</p>
+      </div>
+
+      <form id="formLogin" novalidate>
+        <label>
+          Usuario
+          <input
+            class="campo"
+            type="text"
+            id="loginUsuario"
+            name="usuario"
+            placeholder="Ingresa tu usuario"
+            maxlength="30"
+            autocomplete="username"
+            required
+          >
+        </label>
+
+        <label>
+          Contraseña
+          <input
+            class="campo"
+            type="password"
+            id="loginPassword"
+            name="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          >
+        </label>
+
+        <button type="submit" id="btnLogin" class="btn btn--rosa btn--full">
+          Iniciar sesión
+        </button>
+
+        <p id="msgLogin" class="mensaje" role="status"></p>
+      </form>
+
+      <div class="login__pie">
+        <a href="../publico/index.html">← Volver al sitio público</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= VISTA PANEL ================= -->
+  <div id="vista-panel" class="panel oculto">
+    <div id="sidebarOverlay" class="sidebar__overlay"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar__head">
+        <span class="pata pata--rosa pata--sm"></span>
+        <div>
+          <strong class="logo">Neko Cafe</strong>
+          <small class="sidebar__sub">Gestión interna</small>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Módulos administrativos">
+        <button type="button" class="nav-item activo" data-modulo="dashboard">Dashboard</button>
+        <button type="button" class="nav-item" data-modulo="gatos">Gatos y Razas</button>
+        <button type="button" class="nav-item" data-modulo="clientes">Clientes</button>
+        <button type="button" class="nav-item" data-modulo="reservas">Reservas</button>
+        <button type="button" class="nav-item" data-modulo="adopciones">Adopciones</button>
+        <button type="button" class="nav-item" data-modulo="pedidos">Inventario y Pedidos</button>
+        <button type="button" class="nav-item" data-modulo="reportes">Reportes</button>
+
+        <hr class="sidebar__sep" data-solo-admin>
+
+        <button type="button" class="nav-item" data-modulo="usuarios" data-solo-admin>Usuarios</button>
+        <button type="button" class="nav-item" data-modulo="bitacora" data-solo-admin>Bitácora</button>
+      </nav>
+
+      <div class="sidebar__foot">
+        <a href="../publico/index.html" class="btn btn--borde btn--sm btn--full">Ver sitio público</a>
+      </div>
+    </aside>
+
+    <div class="panel__main">
+      <header class="topbar">
+        <div class="topbar__izq">
+          <button type="button" id="btnMenuMovil" class="topbar__toggle" aria-label="Abrir menú">☰</button>
+          <h2 id="tituloModulo">Dashboard</h2>
+        </div>
+
+        <div class="topbar__der">
+          <div class="usuario-pill">
+            <span id="infoUsuarioNombre" class="usuario-pill__nombre">Usuario</span>
+            <span id="infoUsuarioRol" class="badge badge--rol">Rol</span>
+          </div>
+          <button type="button" id="btnLogout" class="btn btn--borde btn--sm">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <main id="vista-modulo" class="contenido"></main>
+    </div>
+  </div>
+
+  <!-- ================= MODAL REUTILIZABLE ================= -->
+  <div id="modalAdmin" class="modal" aria-hidden="true">
+    <div class="modal__caja card" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <div class="modal__head">
+        <h3 id="modalTitulo">Detalle</h3>
+        <button type="button" id="cerrarModal" class="modal__cerrar" aria-label="Cerrar">×</button>
+      </div>
+      <div id="modalCuerpo" class="modal__cuerpo"></div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts base-->
+ <script src="../js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+
+  <script src="js/modulos/dashboard.js"></script>
+  <script src="js/modulos/gatos.js"></script>
+  <script src="js/modulos/clientes.js"></script>
+  <script src="js/modulos/reservas.js"></script>
+  <script src="js/modulos/adopciones.js"></script>
+  <script src="js/modulos/pedidos.js"></script>
+  <script src="js/modulos/reportes.js"></script>
+  <script src="js/modulos/usuarios.js"></script>
+  <script src="js/modulos/bitacora.js"></script>
+</body>
+</html>
