@@ -201,7 +201,7 @@ public class AdopcionService
                 obsActual = reader.IsDBNull(2) ? null : reader.GetString(2);
             }
 
-            if (!string.IsNullOrEmpty(obsActual) && obsActual.StartsWith("[ANULADA]", StringComparison.OrdinalIgnoreCase))
+            if (!string.IsNullOrEmpty(obsActual) && obsActual.StartsWith("[ANULADA", StringComparison.OrdinalIgnoreCase))
             {
                 await tx.RollbackAsync();
                 return (false, StatusCodes.Status409Conflict, "Esta adopción ya fue anulada anteriormente.");

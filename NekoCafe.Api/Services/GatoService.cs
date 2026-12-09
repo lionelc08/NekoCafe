@@ -76,6 +76,21 @@ public class GatoService
         var sexo = dto.Sexo.Trim().ToUpperInvariant();
         var estado = dto.Estado.Trim();
 
+        if (dto.FechaNacimiento.HasValue && dto.FechaNacimiento.Value.Date > DateTime.Today)
+        {
+            return (false, StatusCodes.Status400BadRequest, "La fecha de nacimiento no puede ser futura.", null);
+        }
+
+        if (dto.FechaNacimiento.HasValue && dto.FechaNacimiento.Value.Date > dto.FechaIngreso.Date)
+        {
+            return (false, StatusCodes.Status400BadRequest, "La fecha de ingreso no puede ser anterior a la de nacimiento.", null);
+        }
+
+        if (string.Equals(estado, "Adoptado", StringComparison.OrdinalIgnoreCase))
+        {
+            return (false, StatusCodes.Status400BadRequest, "Un gato nuevo no puede registrarse como Adoptado. Registre una adopción.", null);
+        }
+
         await using var conn = _db.CreateConnection();
         await conn.OpenAsync();
 

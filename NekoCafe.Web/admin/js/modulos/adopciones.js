@@ -46,9 +46,11 @@
           <td>${adminUI.escapar(a.registradoPor)}</td>
           <td>${adminUI.escapar(a.observaciones || "—")}</td>
           <td class="tabla__acciones">
-            <button type="button" class="btn btn--peligro btn--xs" data-anular="${a.idAdopcion}">
+            ${(a.observaciones || "").toUpperCase().startsWith("[ANULADA")
+              ? `<span class="badge">Anulada</span>`
+              : `<button type="button" class="btn btn--peligro btn--xs" data-anular="${a.idAdopcion}">
               Anular
-            </button>
+            </button>`}
           </td>
         </tr>`
       )
