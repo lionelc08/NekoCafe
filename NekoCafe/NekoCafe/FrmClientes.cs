@@ -6,15 +6,14 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using System.Data.SqlClient;
+using NekoCafe.DTOs;
+using NekoCafe.Servicios;
 
 namespace NekoCafe
 {
     public partial class FrmClientes : Form
     {
-        ClienteBD clienteBD = new ClienteBD();
-        // Asumiendo que ya tienes tu clase BitacoraBD:
-        // BitacoraBD bitacoraBD = new BitacoraBD(); 
+        private readonly ClienteApi clienteApi = new ClienteApi();
 
         public FrmClientes()
         {
@@ -24,14 +23,14 @@ namespace NekoCafe
 
         }
 
-        private void FrmClientes_Load(object sender, EventArgs e)
+        private async void FrmClientes_Load(object sender, EventArgs e)
         {
-            CargarGrid();
+            await CargarGrid();
         }
 
-        private void CargarGrid()
+        private async Task CargarGrid(string filtro = "")
         {
-            dgvClientes.DataSource = clienteBD.Listar();
+            dgvClientes.DataSource = await clienteApi.ListarAsync(filtro);
         }
 
         private void Limpiar()
@@ -91,10 +90,10 @@ namespace NekoCafe
             return true;
         }
 
-        private Cliente LeerFormulario()
+        private ClienteDto LeerFormulario()
         {
-            Cliente c = new Cliente();
-            c.Nombre = txtNombre.Text.Trim();
+            ClienteDto c = new ClienteDto();
+            c.NombreCompleto = txtNombre.Text.Trim();
             c.Cedula = txtCedula.Text.Trim();
             c.Telefono = txtTelefono.Text.Trim();
             c.Correo = txtCorreo.Text.Trim();
@@ -102,28 +101,17 @@ namespace NekoCafe
         }
 
         // BOTONES CRUD Y MANEJO DE ERRORES SQL
-        private void btnGuardar_Click(object sender, EventArgs e)
+        private async void btnGuardar_Click(object sender, EventArgs e)
         {
             try
             {
                 if (!ValidarFormulario()) return;
 
-                Cliente nuevo = LeerFormulario();
-                if (clienteBD.Insertar(nuevo))
-                {
-                    MessageBox.Show("Cliente registrado con éxito.");
-                    // bitacoraBD.Registrar("CREAR", "Clientes", "Se registró el cliente: " + nuevo.Nombre);
-                    CargarGrid();
-                    Limpiar();
-                }
-            }
-            catch (SqlException sqlEx)
-            {
-                // Error 2627: Violación de restricción UNIQUE (Cédula duplicada)
-                if (sqlEx.Number == 2627)
-                    MessageBox.Show("Ya existe un cliente registrado con esa misma cédula.", "Error de duplicidad", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                else
-                    MessageBox.Show("Error de base de datos: " + sqlEx.Message);
+                ClienteDto nuevo = LeerFormulario();
+                await clienteApi.CrearAsync(nuevo);
+                MessageBox.Show("Cliente registrado con éxito.");
+                await CargarGrid();
+                Limpiar();
             }
             catch (Exception ex)
             {
@@ -131,7 +119,7 @@ namespace NekoCafe
             }
         }
 
-        private void btnActualizar_Click(object sender, EventArgs e)
+        private async void btnActualizar_Click(object sender, EventArgs e)
         {
             try
             {
@@ -143,23 +131,13 @@ namespace NekoCafe
 
                 if (!ValidarFormulario()) return;
 
-                Cliente editado = LeerFormulario();
+                ClienteDto editado = LeerFormulario();
                 editado.IdCliente = Convert.ToInt32(txtId.Text);
 
-                if (clienteBD.Actualizar(editado))
-                {
-                    MessageBox.Show("Cliente actualizado con éxito.");
-                    // bitacoraBD.Registrar("EDITAR", "Clientes", "Se actualizó el cliente con ID: " + editado.IdCliente);
-                    CargarGrid();
-                    Limpiar();
-                }
-            }
-            catch (SqlException sqlEx)
-            {
-                if (sqlEx.Number == 2627)
-                    MessageBox.Show("La cédula ingresada ya pertenece a otro cliente.", "Error de duplicidad", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                else
-                    MessageBox.Show("Error de base de datos: " + sqlEx.Message);
+                await clienteApi.ActualizarAsync(editado.IdCliente, editado);
+                MessageBox.Show("Cliente actualizado con éxito.");
+                await CargarGrid();
+                Limpiar();
             }
             catch (Exception ex)
             {
@@ -167,7 +145,7 @@ namespace NekoCafe
             }
         }
 
-        private void btnEliminar_Click(object sender, EventArgs e)
+        private async void btnEliminar_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtId.Text))
             {
@@ -181,21 +159,10 @@ namespace NekoCafe
                 try
                 {
                     int id = Convert.ToInt32(txtId.Text);
-                    if (clienteBD.Eliminar(id))
-                    {
-                        MessageBox.Show("Cliente eliminado correctamente.");
-                        // bitacoraBD.Registrar("ELIMINAR", "Clientes", "Se eliminó el cliente con ID: " + id);
-                        CargarGrid();
-                        Limpiar();
-                    }
-                }
-                catch (SqlException sqlEx)
-                {
-                    // Error 547: Violación de Foreign Key (Adopciones o reservas)
-                    if (sqlEx.Number == 547)
-                        MessageBox.Show("No se puede eliminar: Este cliente ya tiene adopciones o reservas registradas en el sistema.", "Restricción", MessageBoxButtons.OK, MessageBoxIcon.Stop);
-                    else
-                        MessageBox.Show("Error de BD: " + sqlEx.Message);
+                    await clienteApi.EliminarAsync(id);
+                    MessageBox.Show("Cliente eliminado correctamente.");
+                    await CargarGrid();
+                    Limpiar();
                 }
                 catch (Exception ex)
                 {
@@ -205,10 +172,10 @@ namespace NekoCafe
         }
 
         // BÚSQUEDA Y SELECCIÓN
-        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        private async void txtBuscar_TextChanged(object sender, EventArgs e)
         {
             // Busca automáticamente mientras el usuario escribe (por Nombre o Cédula)
-            dgvClientes.DataSource = clienteBD.Buscar(txtBuscar.Text.Trim());
+            await CargarGrid(txtBuscar.Text.Trim());
         }
 
         private void dgvClientes_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -217,7 +184,7 @@ namespace NekoCafe
             {
                 DataGridViewRow fila = dgvClientes.Rows[e.RowIndex];
                 txtId.Text = fila.Cells["IdCliente"].Value.ToString();
-                txtNombre.Text = fila.Cells["Nombre"].Value.ToString();
+                txtNombre.Text = fila.Cells["NombreCompleto"].Value.ToString();
                 txtCedula.Text = fila.Cells["Cedula"].Value.ToString();
                 txtTelefono.Text = fila.Cells["Telefono"].Value.ToString();
                 txtCorreo.Text = fila.Cells["Correo"].Value.ToString();

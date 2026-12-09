@@ -5,23 +5,30 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using System.Data.SqlClient;
+using NekoCafe.DTOs;
+using NekoCafe.Servicios;
 
 namespace NekoCafe
 {
     public partial class FrmUsuarios : Form
-    {
-        private UsuarioBD usuarioBD = new UsuarioBD();
-        private BitacoraBD bitacoraBD = new BitacoraBD();
+    {   
+        private readonly UsuarioApi usuarioApi = new UsuarioApi();
+        private readonly BitacoraApi bitacoraApi = new BitacoraApi();
 
-        private void CargarGrid(string filtro = "")
+        private async Task CargarGrid(string filtro = "")
         {
             try
             {
+                List<UsuarioDto> usuarios = await usuarioApi.ListarAsync();
+                if (!string.IsNullOrWhiteSpace(filtro))
+                {
+                    usuarios = usuarios.FindAll(u =>
+                        u.NombreUsuario.Contains(filtro, StringComparison.OrdinalIgnoreCase) ||
+                        u.NombreCompleto.Contains(filtro, StringComparison.OrdinalIgnoreCase));
+                }
+
                 dgvUsuarios.DataSource = null;
-                dgvUsuarios.DataSource = string.IsNullOrWhiteSpace(filtro)
-                    ? usuarioBD.Listar()
-                    : usuarioBD.Buscar(filtro);
+                dgvUsuarios.DataSource = usuarios;
 
                 if (dgvUsuarios.Columns["PasswordHash"] != null) dgvUsuarios.Columns["PasswordHash"].Visible = false;
                 if (dgvUsuarios.Columns["Password"] != null) dgvUsuarios.Columns["Password"].Visible = false;
@@ -72,7 +79,7 @@ namespace NekoCafe
 
         }
 
-        private void FrmUsuarios_Load(object sender, EventArgs e)
+        private async void FrmUsuarios_Load(object sender, EventArgs e)
         {
             if (!Sesion.EsAdmin)
             {
@@ -82,7 +89,7 @@ namespace NekoCafe
                 return;
             }
 
-            CargarGrid();
+            await CargarGrid();
             Limpiar();
         }
 
@@ -91,34 +98,26 @@ namespace NekoCafe
             Limpiar();
         }
 
-        private void btnGuardar_Click(object sender, EventArgs e)
+        private async void btnGuardar_Click(object sender, EventArgs e)
         {
             if (!Validar(true)) return;
 
-            var nuevo = new Usuario
+            var nuevo = new UsuarioDto
             {
                 NombreUsuario = txtNombreUsuario.Text.Trim(),
                 NombreCompleto = txtNombreCompleto.Text.Trim(),
                 Rol = cboRol.SelectedItem.ToString(),
-                Activo = chkActivo.Checked
+                Activo = chkActivo.Checked,
+                Password = txtPassword.Text
             };
 
             try
             {
-                if (usuarioBD.Insertar(nuevo, txtPassword.Text))
-                {
-                    bitacoraBD.Registrar("CREAR", "Usuarios", "Se creó el usuario " + nuevo.NombreUsuario);
-                    MessageBox.Show("Usuario registrado correctamente.");
-                    CargarGrid(txtBuscar.Text.Trim());
-                    Limpiar();
-                }
-            }
-            catch (SqlException sqlEx)
-            {
-                if (sqlEx.Number == 2627 || sqlEx.Number == 2601)
-                    MessageBox.Show("Ese nombre de usuario ya existe. Elija otro.");
-                else
-                    MessageBox.Show("Error de base de datos: " + sqlEx.Message);
+                await usuarioApi.CrearAsync(nuevo);
+                await bitacoraApi.RegistrarAsync("CREAR", "Usuarios", "Se creó el usuario " + nuevo.NombreUsuario);
+                MessageBox.Show("Usuario registrado correctamente.");
+                await CargarGrid(txtBuscar.Text.Trim());
+                Limpiar();
             }
             catch (Exception ex)
             {
@@ -126,12 +125,12 @@ namespace NekoCafe
             }
         }
 
-        private void btnActualizar_Click(object sender, EventArgs e)
+        private async void btnActualizar_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtId.Text)) { MessageBox.Show("Seleccione un usuario de la lista."); return; }
             int idSel = Convert.ToInt32(txtId.Text);
 
-            if (idSel == Sesion.UsuarioActual.IdUsuario && !chkActivo.Checked)
+            if (idSel == Sesion.IdUsuario && !chkActivo.Checked)
             {
                 MessageBox.Show("No puedes desactivar tu propio usuario activo.");
                 chkActivo.Checked = true;
@@ -140,31 +139,23 @@ namespace NekoCafe
 
             if (!Validar(false)) return;
 
-            var editado = new Usuario
+            var editado = new UsuarioDto
             {
                 IdUsuario = idSel,
                 NombreUsuario = txtNombreUsuario.Text.Trim(),
                 NombreCompleto = txtNombreCompleto.Text.Trim(),
                 Rol = cboRol.SelectedItem.ToString(),
-                Activo = chkActivo.Checked
+                Activo = chkActivo.Checked,
+                Password = txtPassword.Text
             };
 
             try
             {
-                if (usuarioBD.Actualizar(editado, txtPassword.Text))
-                {
-                    bitacoraBD.Registrar("EDITAR", "Usuarios", "Se editó el usuario " + editado.NombreUsuario);
-                    MessageBox.Show("Usuario actualizado correctamente.");
-                    CargarGrid(txtBuscar.Text.Trim());
-                    Limpiar();
-                }
-            }
-            catch (SqlException sqlEx)
-            {
-                if (sqlEx.Number == 2627 || sqlEx.Number == 2601)
-                    MessageBox.Show("Ese nombre de usuario ya pertenece a otra cuenta.");
-                else
-                    MessageBox.Show("Error de base de datos: " + sqlEx.Message);
+                await usuarioApi.ActualizarAsync(idSel, editado);
+                await bitacoraApi.RegistrarAsync("EDITAR", "Usuarios", "Se editó el usuario " + editado.NombreUsuario);
+                MessageBox.Show("Usuario actualizado correctamente.");
+                await CargarGrid(txtBuscar.Text.Trim());
+                Limpiar();
             }
             catch (Exception ex)
             {
@@ -172,12 +163,12 @@ namespace NekoCafe
             }
         }
 
-        private void btnEliminar_Click(object sender, EventArgs e)
+        private async void btnEliminar_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtId.Text)) { MessageBox.Show("Seleccione un usuario de la lista."); return; }
             int idSel = Convert.ToInt32(txtId.Text);
 
-            if (idSel == Sesion.UsuarioActual.IdUsuario)
+            if (idSel == Sesion.IdUsuario)
             {
                 MessageBox.Show("No puedes eliminar tu propio usuario.");
                 return;
@@ -188,30 +179,11 @@ namespace NekoCafe
 
             try
             {
-                if (usuarioBD.Eliminar(idSel))
-                {
-                    bitacoraBD.Registrar("ELIMINAR", "Usuarios", "Se eliminó el usuario " + txtNombreUsuario.Text);
-                    MessageBox.Show("Usuario eliminado correctamente.");
-                    CargarGrid(txtBuscar.Text.Trim());
-                    Limpiar();
-                }
-            }
-            catch (SqlException sqlEx)
-            {
-                if (sqlEx.Number == 547)
-                {
-                    if (MessageBox.Show("Este usuario tiene registros asociados y no puede eliminarse.\n¿Desea desactivarlo (Activo = 0) en su lugar?",
-                        "Restricción", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
-                    {
-                        usuarioBD.Desactivar(idSel);
-                        bitacoraBD.Registrar("EDITAR", "Usuarios", "Se desactivó el usuario " + txtNombreUsuario.Text);
-                        MessageBox.Show("Usuario desactivado.");
-                        CargarGrid(txtBuscar.Text.Trim());
-                        Limpiar();
-                    }
-                }
-                else
-                    MessageBox.Show("Error de base de datos: " + sqlEx.Message);
+                await usuarioApi.EliminarAsync(idSel);
+                await bitacoraApi.RegistrarAsync("ELIMINAR", "Usuarios", "Se eliminó el usuario " + txtNombreUsuario.Text);
+                MessageBox.Show("Usuario eliminado correctamente.");
+                await CargarGrid(txtBuscar.Text.Trim());
+                Limpiar();
             }
             catch (Exception ex)
             {
@@ -219,16 +191,16 @@ namespace NekoCafe
             }
         }
 
-        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        private async void txtBuscar_TextChanged(object sender, EventArgs e)
         {
-            CargarGrid(txtBuscar.Text.Trim());
+            await CargarGrid(txtBuscar.Text.Trim());
         }
 
         private void dgvUsuarios_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
 
-            if (dgvUsuarios.Rows[e.RowIndex].DataBoundItem is Usuario u)
+            if (dgvUsuarios.Rows[e.RowIndex].DataBoundItem is UsuarioDto u)
             {
                 txtId.Text = u.IdUsuario.ToString();
                 txtNombreUsuario.Text = u.NombreUsuario;

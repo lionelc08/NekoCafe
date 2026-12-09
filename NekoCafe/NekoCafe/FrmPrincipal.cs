@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using NekoCafe.Servicios;
 
 namespace NekoCafe 
 {
@@ -19,8 +20,8 @@ namespace NekoCafe
 
         private void FrmPrincipal_Load(object sender, EventArgs e)
         {
-            lblBienvenida.Text = "Bienvenido, " + Sesion.UsuarioActual.NombreCompleto +
-                                 " (" + Sesion.UsuarioActual.Rol + ")";
+            lblBienvenida.Text = "Bienvenido, " + Sesion.NombreCompleto +
+                                 " (" + Sesion.Rol + ")";
 
             mnuAdministracion.Visible = Sesion.EsAdmin;
         }
@@ -86,13 +87,13 @@ namespace NekoCafe
 
 
 
-        private void mnuCerrarSesion_Click(object sender, EventArgs e)
+        private async void mnuCerrarSesion_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("¿Cerrar sesión?", "Confirmar",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                new BitacoraBD().Registrar("LOGOUT", "Principal",
-                    "Cierre de sesión de " + Sesion.UsuarioActual.NombreUsuario);
+                await new BitacoraApi().RegistrarAsync("LOGOUT", "Principal",
+                    "Cierre de sesión de " + Sesion.NombreUsuario);
                 Sesion.Cerrar();
                 Application.Restart();
             }

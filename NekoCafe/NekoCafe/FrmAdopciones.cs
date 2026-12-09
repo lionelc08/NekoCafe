@@ -7,47 +7,48 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using NekoCafe.DTOs;
+using NekoCafe.Servicios;
 
 namespace NekoCafe
 {
     public partial class FrmAdopciones : Form
     {
-        private AdopcionBD adopcionBD = new AdopcionBD();
-        private GatoBD gatoBD = new GatoBD();       // Clase de Persona 2
-        private ClienteBD clienteBD = new ClienteBD(); // Clase de Persona 2
+        private readonly AdopcionApi adopcionApi = new AdopcionApi();
+        private readonly GatoApi gatoApi = new GatoApi();
+        private readonly ClienteApi clienteApi = new ClienteApi();
+        private readonly BitacoraApi bitacoraApi = new BitacoraApi();
         public FrmAdopciones()
         {
             InitializeComponent();
         }
 
-        private void FrmAdopciones_Load(object sender, EventArgs e)
+        private async void FrmAdopciones_Load(object sender, EventArgs e)
         {
             //Carga el nombre del usuario logueado en la aplicación si existe Sesion
-            txtEmpleado.Text = Sesion.UsuarioActual != null ? Sesion.UsuarioActual.NombreCompleto : "Empleado en Turno";
+            txtEmpleado.Text = string.IsNullOrWhiteSpace(Sesion.NombreCompleto) ? "Empleado en Turno" : Sesion.NombreCompleto;
 
-            CargarCombosTemporal();
-            CargarListado();
+            await CargarCombosTemporal();
+            await CargarListado();
         }
 
-        private void CargarCombosTemporal()
+        private async Task CargarCombosTemporal()
         {
             try
             {
-                // Usa Buscar("", "Disponible") de GatoBD para obtener solo gatos disponibles
-                DataTable dtGatos = gatoBD.Buscar("", "Disponible");
-                cboGato.DataSource = dtGatos;
+                List<GatoDto> gatos = await gatoApi.ListarAsync("Disponible");
+                cboGato.DataSource = gatos;
                 cboGato.DisplayMember = "Nombre";
                 cboGato.ValueMember = "IdGato";
                 cboGato.SelectedIndex = -1;
 
-                // Usa Listar() de ClienteBD
-                DataTable dtClientes = clienteBD.Listar();
-                cboCliente.DataSource = dtClientes;
+                List<ClienteDto> clientes = await clienteApi.ListarAsync();
+                cboCliente.DataSource = clientes;
                 cboCliente.DisplayMember = "Nombre";
                 cboCliente.ValueMember = "IdCliente";
                 cboCliente.SelectedIndex = -1;
 
-                if (dtGatos.Rows.Count == 0)
+                if (gatos.Count == 0)
                 {
                     btnRegistrar.Enabled = false;
                     MessageBox.Show("No hay gatos disponibles para adopción en este momento.",
@@ -65,11 +66,11 @@ namespace NekoCafe
             }
         }
 
-        private void CargarListado()
+        private async Task CargarListado(string filtro = "")
         {
             try
             {
-                dgvAdopciones.DataSource = adopcionBD.Listar();
+                dgvAdopciones.DataSource = await adopcionApi.ListarAsync(filtro);
             }
             catch (Exception ex)
             {
@@ -78,7 +79,7 @@ namespace NekoCafe
             }
         }
 
-        private void btnRegistrar_Click(object sender, EventArgs e)
+        private async void btnRegistrar_Click(object sender, EventArgs e)
         {
             // Validaciones básicas de la GUI
             if (cboGato.SelectedIndex == -1)
@@ -99,32 +100,22 @@ namespace NekoCafe
 
             try
             {
-                Adopcion adopcion = new Adopcion
+                CrearAdopcionDto adopcion = new CrearAdopcionDto
                 {
                     IdGato = Convert.ToInt32(cboGato.SelectedValue),
                     IdCliente = Convert.ToInt32(cboCliente.SelectedValue),
-                    IdUsuario = Sesion.UsuarioActual != null ? Sesion.UsuarioActual.IdUsuario : 1,
-                    Fecha = dtpFecha.Value.Date,
-                    Observaciones = txtObservaciones.Text.Trim()
+                    FechaAdopcion = dtpFecha.Value.Date
                 };
 
-                if (adopcionBD.Registrar(adopcion))
-                {
-                    // Registrar acción en Bitácora del Sistema
-                    new BitacoraBD().Registrar("ADOPCION", "Adopciones",
-                        $"Adopción registrada para el Gato ID {adopcion.IdGato} por el Cliente ID {adopcion.IdCliente}");
+                await adopcionApi.RegistrarAsync(adopcion);
+                await bitacoraApi.RegistrarAsync("ADOPCION", "Adopciones",
+                    $"Adopción registrada para el Gato ID {adopcion.IdGato} por el Cliente ID {adopcion.IdCliente}");
 
-                    MessageBox.Show("¡La adopción ha sido registrada exitosamente!", "Proceso Completado",
-                                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("¡La adopción ha sido registrada exitosamente!", "Proceso Completado",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    LimpiarFormulario();
-                    CargarListado();
-                }
-                else
-                {
-                    MessageBox.Show("No se pudo completar el registro de la adopción.", "Atención",
-                                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                }
+                LimpiarFormulario();
+                await CargarListado();
             }
             catch (Exception ex)
             {
@@ -133,11 +124,11 @@ namespace NekoCafe
             }
         }
 
-        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        private async void txtBuscar_TextChanged(object sender, EventArgs e)
         {
             try
             {
-                dgvAdopciones.DataSource = adopcionBD.Buscar(txtBuscar.Text.Trim());
+                await CargarListado(txtBuscar.Text.Trim());
             }
             catch (Exception ex)
             {

@@ -5,14 +5,16 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using NekoCafe.DTOs;
+using NekoCafe.Servicios;
 
 namespace NekoCafe
 {
     public partial class FrmBitacora : Form
     {
-        private BitacoraBD bitacoraBD = new BitacoraBD();
+        private readonly BitacoraApi bitacoraApi = new BitacoraApi();
 
-        private void AplicarFiltro()
+        private async Task AplicarFiltro()
         {
             if (dtpDesde.Value.Date > dtpHasta.Value.Date)
             {
@@ -23,9 +25,22 @@ namespace NekoCafe
             try
             {
                 string accion = cboAccion.SelectedItem?.ToString() ?? "Todas";
-                DataTable dt = bitacoraBD.Filtrar(dtpDesde.Value, dtpHasta.Value, accion, txtBuscar.Text.Trim());
-                dgvBitacora.DataSource = dt;
-                lblTotal.Text = "Registros mostrados: " + dt.Rows.Count;
+                string busqueda = txtBuscar.Text.Trim();
+                List<BitacoraDto> registros = await bitacoraApi.ListarAsync(dtpDesde.Value.Date, dtpHasta.Value.Date);
+
+                if (!string.Equals(accion, "Todas", StringComparison.OrdinalIgnoreCase))
+                    registros = registros.FindAll(r => string.Equals(r.Accion, accion, StringComparison.OrdinalIgnoreCase));
+
+                if (!string.IsNullOrWhiteSpace(busqueda))
+                {
+                    registros = registros.FindAll(r =>
+                        (r.Usuario ?? "").Contains(busqueda, StringComparison.OrdinalIgnoreCase) ||
+                        (r.Accion ?? "").Contains(busqueda, StringComparison.OrdinalIgnoreCase) ||
+                        (r.Detalle ?? "").Contains(busqueda, StringComparison.OrdinalIgnoreCase));
+                }
+
+                dgvBitacora.DataSource = registros;
+                lblTotal.Text = "Registros mostrados: " + registros.Count;
             }
             catch (Exception ex)
             {
@@ -37,7 +52,7 @@ namespace NekoCafe
             InitializeComponent();
         }
 
-        private void FrmBitacora_Load(object sender, EventArgs e)
+        private async void FrmBitacora_Load(object sender, EventArgs e)
         {
             if (!Sesion.EsAdmin)
             {
@@ -50,26 +65,26 @@ namespace NekoCafe
             dtpDesde.Value = DateTime.Today.AddDays(-30);
             dtpHasta.Value = DateTime.Today;
             cboAccion.SelectedIndex = 0;
-            AplicarFiltro();
+            await AplicarFiltro();
         }
 
-        private void btnFiltrar_Click(object sender, EventArgs e)
+        private async void btnFiltrar_Click(object sender, EventArgs e)
         {
-            AplicarFiltro();
+            await AplicarFiltro();
         }
 
-        private void btnLimpiar_Click(object sender, EventArgs e)
+        private async void btnLimpiar_Click(object sender, EventArgs e)
         {
             dtpDesde.Value = DateTime.Today.AddDays(-30);
             dtpHasta.Value = DateTime.Today;
             cboAccion.SelectedIndex = 0;
             txtBuscar.Clear();
-            AplicarFiltro();
+            await AplicarFiltro();
         }
 
-        private void btnActualizar_Click(object sender, EventArgs e)
+        private async void btnActualizar_Click(object sender, EventArgs e)
         {
-            AplicarFiltro();
+            await AplicarFiltro();
         }
     }
 }

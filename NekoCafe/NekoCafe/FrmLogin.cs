@@ -1,4 +1,6 @@
-﻿using System;
+﻿using NekoCafe.DTOs;
+using NekoCafe.Servicios;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,51 +12,71 @@ using System.Windows.Forms;
 namespace NekoCafe
 {
     public partial class FrmLogin : Form
-    {
-        UsuarioBD usuarioBD = new UsuarioBD();
-        BitacoraBD bitacoraBD = new BitacoraBD();
+    {       
         public FrmLogin()
         {
             InitializeComponent();
+            txtContraseña.UseSystemPasswordChar = true;
+            this.AcceptButton = btnIngresar;
         }
 
-        private void btnIngresar_Click(object sender, EventArgs e)
+        private async void btnIngresar_Click(object sender, EventArgs e)
         {
             string usuario = txtUsuario.Text.Trim();
             string password = txtContraseña.Text;
 
-            if (usuario == "" || password == "")
+            if (string.IsNullOrWhiteSpace(usuario) || string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("Ingrese usuario y contraseña.", "Datos incompletos",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Ingrese su usuario y contraseña.",
+                    "Campos requeridos",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
                 return;
             }
 
-            try
+            await UiHelper.EjecutarConCargaAsync(this, btnIngresar, async () =>
             {
-                Usuario u = usuarioBD.Login(usuario, password);
+                var request = new LoginRequestDto
+                {
+                    Usuario = usuario,
+                    Contrasena = password
+                };
 
-                if (u != null)
+                // Como ApiClient tiene BaseAddress en .../api/, usar "auth/login" apunta a /api/auth/login
+                LoginResponseDto respuesta = await ApiClient.PostAsync<LoginRequestDto, LoginResponseDto>(
+                    "auth/login",
+                    request);
+
+                if (respuesta == null || string.IsNullOrWhiteSpace(respuesta.Token))
                 {
-                    Sesion.Iniciar(u);
-                    bitacoraBD.Registrar("LOGIN", "Login", "Inicio de sesión de " + u.NombreUsuario);
-                    DialogResult = DialogResult.OK;   // Program.cs abre el formulario principal
-                    Close();
+                    MessageBox.Show(
+                        "No se recibió un token válido del servidor.",
+                        "Error de autenticación",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return;
                 }
-                else
+
+                Sesion.Token = respuesta.Token;
+                Sesion.IdUsuario = respuesta.IdUsuario;
+                Sesion.NombreUsuario = string.IsNullOrWhiteSpace(respuesta.NombreUsuario) ? usuario : respuesta.NombreUsuario;
+                Sesion.NombreCompleto = respuesta.NombreCompleto;
+                Sesion.Rol = respuesta.Rol;
+
+                txtContraseña.Clear();
+                this.Hide();
+
+                using (var frmPrincipal = new FrmPrincipal())
                 {
-                    bitacoraBD.Registrar("LOGIN_FALLIDO", "Login", "Intento fallido con el usuario: " + usuario);
-                    MessageBox.Show("Usuario o contraseña incorrectos, o el usuario está inactivo.",
-                        "Acceso denegado", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    txtContraseña.Clear();
-                    txtContraseña.Focus();
+                    frmPrincipal.ShowDialog();
                 }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("No se pudo conectar con la base de datos:\n" + ex.Message,
-                    "Error de conexión", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+
+                // Al cerrar o cerrar sesión en FrmPrincipal, limpia la sesión y vuelve al login
+                Sesion.Cerrar();
+                this.Show();
+                txtUsuario.Focus();
+            }, "Inicio de sesión");
         }
 
         private void btnSalir_Click(object sender, EventArgs e)
@@ -64,6 +86,11 @@ namespace NekoCafe
         }
 
         private void txtContraseña_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void FrmLogin_Load(object sender, EventArgs e)
         {
 
         }

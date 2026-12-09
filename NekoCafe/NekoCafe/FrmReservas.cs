@@ -2,19 +2,21 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using NekoCafe.DTOs;
+using NekoCafe.Servicios;
 
 namespace NekoCafe
 {
     public partial class FrmReservas : Form
     {
-        private ReservaBD reservaBD = new ReservaBD();
-        private ClienteBD clienteBD = new ClienteBD(); // Clase de Persona 2
+        private readonly ReservaApi reservaApi = new ReservaApi();
+        private readonly ClienteApi clienteApi = new ClienteApi();
+        private readonly BitacoraApi bitacoraApi = new BitacoraApi();
         public FrmReservas()
         {
             InitializeComponent();
@@ -30,20 +32,20 @@ namespace NekoCafe
 
         }
 
-        private void FrmReservas_Load(object sender, EventArgs e)
+        private async void FrmReservas_Load(object sender, EventArgs e)
         {
-            CargarClientes();
+            await CargarClientes();
             CargarEstados();
-            CargarListado();
+            await CargarListado();
             EstadoInicial();
         }
 
-        private void CargarClientes()
+        private async Task CargarClientes()
         {
             try
             {
-                cboCliente.DataSource = clienteBD.Listar();
-                cboCliente.DisplayMember = "Nombre";
+                cboCliente.DataSource = await clienteApi.ListarAsync();
+                cboCliente.DisplayMember = "NombreCompleto";
                 cboCliente.ValueMember = "IdCliente";
                 cboCliente.SelectedIndex = -1;
             }
@@ -66,11 +68,11 @@ namespace NekoCafe
             cboFiltroEstado.SelectedIndex = 0;
         }
 
-        private void CargarListado()
+        private async Task CargarListado(string filtro = "")
         {
             try
             {
-                dgvReservas.DataSource = reservaBD.Listar();
+                dgvReservas.DataSource = await reservaApi.ListarAsync(filtro);
                 // Ocultar la columna auxiliar IdCliente para mantener limpia la vista
                 if (dgvReservas.Columns["IdCliente"] != null)
                 {
@@ -139,32 +141,25 @@ namespace NekoCafe
             EstadoInicial();
         }
 
-        private void btnGuardar_Click(object sender, EventArgs e)
+        private async void btnGuardar_Click(object sender, EventArgs e)
         {
             if (!ValidarCampos(true)) return;
 
             try
             {
-                Reserva res = new Reserva
+                ReservaDto res = new ReservaDto
                 {
                     IdCliente = Convert.ToInt32(cboCliente.SelectedValue),
-                    Fecha = dtpFecha.Value.Date,
-                    Hora = dtpHora.Value.TimeOfDay,
-                    CantidadPersonas = (int)nudPersonas.Value,
+                    FechaReserva = dtpFecha.Value.Date.Add(dtpHora.Value.TimeOfDay),
+                    Personas = (int)nudPersonas.Value,
                     Estado = cboEstado.SelectedItem.ToString()
                 };
 
-                if (reservaBD.Insertar(res))
-                {
-                    new BitacoraBD().Registrar("CREAR", "Reservas", $"Se creó reserva para {cboCliente.Text} ({res.Fecha:dd/MM/yyyy})");
-                    MessageBox.Show("Reserva registrada correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    EstadoInicial();
-                    CargarListado();
-                }
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show("Error de base de datos (" + ex.Number + "): " + ex.Message, "Error SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                await reservaApi.CrearAsync(res);
+                await bitacoraApi.RegistrarAsync("CREAR", "Reservas", $"Se creó reserva para {cboCliente.Text} ({res.FechaReserva:dd/MM/yyyy})");
+                MessageBox.Show("Reserva registrada correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                EstadoInicial();
+                await CargarListado();
             }
             catch (Exception ex)
             {
@@ -185,10 +180,9 @@ namespace NekoCafe
 
                     txtId.Text = fila.Cells["IdReserva"].Value.ToString();
                     cboCliente.SelectedValue = Convert.ToInt32(fila.Cells["IdCliente"].Value);
-                    dtpFecha.Value = Convert.ToDateTime(fila.Cells["Fecha"].Value);
-
-                    TimeSpan hora = (TimeSpan)fila.Cells["Hora"].Value;
-                    dtpHora.Value = DateTime.Today.Add(hora);
+                    DateTime fechaReserva = Convert.ToDateTime(fila.Cells["FechaReserva"].Value);
+                    dtpFecha.Value = fechaReserva.Date;
+                    dtpHora.Value = DateTime.Today.Add(fechaReserva.TimeOfDay);
 
                     nudPersonas.Value = Convert.ToInt32(fila.Cells["Personas"].Value);
                     cboEstado.SelectedItem = fila.Cells["Estado"].Value.ToString();
@@ -204,7 +198,7 @@ namespace NekoCafe
             }
         }
 
-        private void btnActualizar_Click(object sender, EventArgs e)
+        private async void btnActualizar_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtId.Text))
             {
@@ -216,27 +210,20 @@ namespace NekoCafe
 
             try
             {
-                Reserva res = new Reserva
+                ReservaDto res = new ReservaDto
                 {
                     IdReserva = Convert.ToInt32(txtId.Text),
                     IdCliente = Convert.ToInt32(cboCliente.SelectedValue),
-                    Fecha = dtpFecha.Value.Date,
-                    Hora = dtpHora.Value.TimeOfDay,
-                    CantidadPersonas = (int)nudPersonas.Value,
+                    FechaReserva = dtpFecha.Value.Date.Add(dtpHora.Value.TimeOfDay),
+                    Personas = (int)nudPersonas.Value,
                     Estado = cboEstado.SelectedItem.ToString()
                 };
 
-                if (reservaBD.Actualizar(res))
-                {
-                    new BitacoraBD().Registrar("EDITAR", "Reservas", $"Se editó la reserva {res.IdReserva}");
-                    MessageBox.Show("Reserva actualizada correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    EstadoInicial();
-                    CargarListado();
-                }
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show("Error de base de datos (" + ex.Number + "): " + ex.Message, "Error SQL", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                await reservaApi.ActualizarAsync(res.IdReserva, res);
+                await bitacoraApi.RegistrarAsync("EDITAR", "Reservas", $"Se editó la reserva {res.IdReserva}");
+                MessageBox.Show("Reserva actualizada correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                EstadoInicial();
+                await CargarListado();
             }
             catch (Exception ex)
             {
@@ -244,7 +231,7 @@ namespace NekoCafe
             }
         }
 
-        private void btnEliminar_Click(object sender, EventArgs e)
+        private async void btnEliminar_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtId.Text))
             {
@@ -260,24 +247,11 @@ namespace NekoCafe
                 try
                 {
                     int id = Convert.ToInt32(txtId.Text);
-                    if (reservaBD.Eliminar(id))
-                    {
-                        new BitacoraBD().Registrar("ELIMINAR", "Reservas", $"Se eliminó la reserva {id}");
-                        MessageBox.Show("Reserva eliminada correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        EstadoInicial();
-                        CargarListado();
-                    }
-                }
-                catch (SqlException ex)
-                {
-                    if (ex.Number == 547)
-                    {
-                        MessageBox.Show("No se puede eliminar la reserva porque tiene registros relacionados.", "Restricción", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    }
-                    else
-                    {
-                        MessageBox.Show("Error SQL (" + ex.Number + "): " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                    await reservaApi.EliminarAsync(id);
+                    await bitacoraApi.RegistrarAsync("ELIMINAR", "Reservas", $"Se eliminó la reserva {id}");
+                    MessageBox.Show("Reserva eliminada correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    EstadoInicial();
+                    await CargarListado();
                 }
                 catch (Exception ex)
                 {
@@ -286,22 +260,25 @@ namespace NekoCafe
             }
         }
 
-        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        private async void txtBuscar_TextChanged(object sender, EventArgs e)
         {
-            Filtrar();
+            await Filtrar();
         }
 
-        private void cboFiltroEstado_SelectedIndexChanged(object sender, EventArgs e)
+        private async void cboFiltroEstado_SelectedIndexChanged(object sender, EventArgs e)
         {
-            Filtrar();
+            await Filtrar();
         }
 
-        private void Filtrar()
+        private async Task Filtrar()
         {
             try
             {
                 string estado = cboFiltroEstado.SelectedItem != null ? cboFiltroEstado.SelectedItem.ToString() : "Todos";
-                dgvReservas.DataSource = reservaBD.Buscar(txtBuscar.Text.Trim(), estado);
+                List<ReservaDto> reservas = await reservaApi.ListarAsync(txtBuscar.Text.Trim());
+                if (estado != "Todos")
+                    reservas = reservas.FindAll(r => r.Estado == estado);
+                dgvReservas.DataSource = reservas;
                 if (dgvReservas.Columns["IdCliente"] != null)
                 {
                     dgvReservas.Columns["IdCliente"].Visible = false;

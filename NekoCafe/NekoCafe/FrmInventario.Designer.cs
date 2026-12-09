@@ -28,9 +28,14 @@ namespace NekoCafe
         // Metodo minimo: la interfaz se construye en FrmInventario.Interfaz.cs
         private void InitializeComponent()
         {
-            this.SuspendLayout();
-            this.Name = "FrmInventario";
-            this.ResumeLayout(false);
+            SuspendLayout();
+            // 
+            // FrmInventario
+            // 
+            ClientSize = new Size(278, 244);
+            Name = "FrmInventario";
+            Load += FrmInventario_Load;
+            ResumeLayout(false);
         }
     }
 }

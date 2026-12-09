@@ -1,16 +1,18 @@
 ﻿using System;
-using System.Data;
-using System.Data.SqlClient;
+using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.Threading.Tasks;
 using System.Windows.Forms;
+using NekoCafe.DTOs;
+using NekoCafe.Servicios;
 
 namespace NekoCafe
 {
     public partial class FrmGatos : Form
     {
-        GatoBD gatoBD = new GatoBD();
-        RazaBD razaBD = new RazaBD();
+        private readonly GatoApi gatoApi = new GatoApi();
+        private readonly RazaApi razaApi = new RazaApi();
         private string rutaImagenSeleccionada = "";
 
         public FrmGatos()
@@ -21,24 +23,24 @@ namespace NekoCafe
         // ==========================================
         // 1. EVENTO LOAD (Al abrir el formulario)
         // ==========================================
-        private void FrmGatos_Load(object sender, EventArgs e)
+        private async void FrmGatos_Load(object sender, EventArgs e)
         {
             dtpNacimiento.MaxDate = DateTime.Now;
-            CargarCombos();
-            CargarGrid();
+            await CargarCombos();
+            await CargarGrid();
         }
 
-        private void CargarCombos()
+        private async Task CargarCombos()
         {
-            cboRaza.DataSource = razaBD.Listar();
+            cboRaza.DataSource = await razaApi.ListarAsync();
             cboRaza.DisplayMember = "Nombre";
             cboRaza.ValueMember = "IdRaza";
             cboRaza.SelectedIndex = -1;
         }
 
-        private void CargarGrid()
+        private async Task CargarGrid()
         {
-            dgvGatos.DataSource = gatoBD.Listar();
+            dgvGatos.DataSource = await gatoApi.ListarAsync();
             OcultarColumnaImagen();
         }
 
@@ -93,9 +95,9 @@ namespace NekoCafe
             txtNombre.Focus();
         }
 
-        private Gato LeerFormulario()
+        private GatoDto LeerFormulario()
         {
-            Gato g = new Gato();
+            GatoDto g = new GatoDto();
             g.Nombre = txtNombre.Text.Trim();
             g.IdRaza = Convert.ToInt32(cboRaza.SelectedValue);
             g.FechaNacimiento = dtpNacimiento.Value;
@@ -148,26 +150,23 @@ namespace NekoCafe
         // ==========================================
         // 3. EVENTOS DE LOS BOTONES (CRUD)
         // ==========================================
-        private void btnLimpiar_Click(object sender, EventArgs e)
+        private async void btnLimpiar_Click(object sender, EventArgs e)
         {
             Limpiar();
-            CargarGrid();
+            await CargarGrid();
         }
 
-        private void btnGuardar_Click(object sender, EventArgs e)
+        private async void btnGuardar_Click(object sender, EventArgs e)
         {
             try
             {
                 if (!ValidarFormulario()) return;
 
-                Gato nuevo = LeerFormulario();
-
-                if (gatoBD.Insertar(nuevo))
-                {
-                    MessageBox.Show("Gato registrado con éxito.");
-                    CargarGrid();
-                    Limpiar();
-                }
+                GatoDto nuevo = LeerFormulario();
+                await gatoApi.CrearAsync(nuevo);
+                MessageBox.Show("Gato registrado con éxito.");
+                await CargarGrid();
+                Limpiar();
             }
             catch (Exception ex)
             {
@@ -175,7 +174,7 @@ namespace NekoCafe
             }
         }
 
-        private void Actualizar_Click(object sender, EventArgs e)
+        private async void Actualizar_Click(object sender, EventArgs e)
         {
             try
             {
@@ -187,15 +186,13 @@ namespace NekoCafe
 
                 if (!ValidarFormulario()) return;
 
-                Gato editado = LeerFormulario();
+                GatoDto editado = LeerFormulario();
                 editado.IdGato = Convert.ToInt32(txtId.Text);
 
-                if (gatoBD.Actualizar(editado))
-                {
-                    MessageBox.Show("Gato actualizado con éxito.");
-                    CargarGrid();
-                    Limpiar();
-                }
+                await gatoApi.ActualizarAsync(editado.IdGato, editado);
+                MessageBox.Show("Gato actualizado con éxito.");
+                await CargarGrid();
+                Limpiar();
             }
             catch (Exception ex)
             {
@@ -203,7 +200,7 @@ namespace NekoCafe
             }
         }
 
-        private void btnEliminar_Click(object sender, EventArgs e)
+        private async void btnEliminar_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(txtId.Text))
             {
@@ -217,23 +214,10 @@ namespace NekoCafe
                 try
                 {
                     int id = Convert.ToInt32(txtId.Text);
-                    if (gatoBD.Eliminar(id))
-                    {
-                        MessageBox.Show("Gato eliminado correctamente.");
-                        CargarGrid();
-                        Limpiar();
-                    }
-                }
-                catch (SqlException sqlEx)
-                {
-                    if (sqlEx.Number == 547)
-                    {
-                        MessageBox.Show("No se puede eliminar: Este gato ya tiene adopciones registradas.");
-                    }
-                    else
-                    {
-                        MessageBox.Show("Error de base de datos: " + sqlEx.Message);
-                    }
+                    await gatoApi.EliminarAsync(id);
+                    MessageBox.Show("Gato eliminado correctamente.");
+                    await CargarGrid();
+                    Limpiar();
                 }
                 catch (Exception ex)
                 {
@@ -340,7 +324,7 @@ namespace NekoCafe
             }
         }
 
-        private void btnAgregarRaza_Click(object sender, EventArgs e)
+        private async void btnAgregarRaza_Click(object sender, EventArgs e)
         {
             try
             {
@@ -373,27 +357,18 @@ namespace NekoCafe
                 File.Copy(rutaImagenSeleccionada, Path.Combine(carpetaBin, nombreArchivo), true);
 
                 // 3. Guardar en SQL Server la ruta relativa
-                Raza nuevaRaza = new Raza
+                RazaDto nuevaRaza = new RazaDto
                 {
                     Nombre = txtNuevaRaza.Text.Trim(),
                     ImagenRuta = Path.Combine("Resources", "Razas", nombreArchivo)
                 };
 
-                if (razaBD.Insertar(nuevaRaza))
-                {
-                    MessageBox.Show("Raza e imagen guardadas exitosamente.");
-                    txtNuevaRaza.Clear();
-                    rutaImagenSeleccionada = "";
-                    picRaza.Image = null;
-                    CargarCombos();
-                }
-            }
-            catch (SqlException sqlEx)
-            {
-                if (sqlEx.Number == 2627 || sqlEx.Number == 2601)
-                    MessageBox.Show("Esa raza ya existe en el sistema.");
-                else
-                    MessageBox.Show("Error de base de datos: " + sqlEx.Message);
+                await razaApi.CrearAsync(nuevaRaza);
+                MessageBox.Show("Raza e imagen guardadas exitosamente.");
+                txtNuevaRaza.Clear();
+                rutaImagenSeleccionada = "";
+                picRaza.Image = null;
+                await CargarCombos();
             }
             catch (Exception ex)
             {
@@ -404,7 +379,7 @@ namespace NekoCafe
         private void dtpNacimiento_ValueChanged(object sender, EventArgs e) { }
         private void dtpIngreso_ValueChanged(object sender, EventArgs e) { }
 
-        private void btnFiltrarRaza_Click(object sender, EventArgs e)
+        private async void btnFiltrarRaza_Click(object sender, EventArgs e)
         {
             try
             {
@@ -415,7 +390,8 @@ namespace NekoCafe
                 }
 
                 int idRaza = Convert.ToInt32(cboRaza.SelectedValue);
-                dgvGatos.DataSource = gatoBD.FiltrarPorRaza(idRaza);
+                List<GatoDto> gatos = await gatoApi.ListarAsync();
+                dgvGatos.DataSource = gatos.FindAll(g => g.IdRaza == idRaza);
                 OcultarColumnaImagen();
             }
             catch (Exception ex)
@@ -424,7 +400,7 @@ namespace NekoCafe
             }
         }
 
-        private void btnFiltrarNombre_Click(object sender, EventArgs e)
+        private async void btnFiltrarNombre_Click(object sender, EventArgs e)
         {
             try
             {
@@ -436,7 +412,7 @@ namespace NekoCafe
                 }
 
                 string nombre = txtNombre.Text.Trim();
-                dgvGatos.DataSource = gatoBD.FiltrarPorNombre(nombre);
+                dgvGatos.DataSource = await gatoApi.ListarAsync(nombre);
                 OcultarColumnaImagen();
             }
             catch (Exception ex)
