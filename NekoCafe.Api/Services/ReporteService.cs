@@ -142,10 +142,16 @@ public class ReporteService
                     @"SELECT IdPedido, FechaPedido, FechaEntrega, Proveedor, Estado, Producto, Cantidad, CostoUnitario, Subtotal, PedidoPor
                       FROM vw_PedidosRestock
                       WHERE (@Proveedor IS NULL OR Proveedor LIKE @Proveedor)
-                      ORDER BY IdPedido DESC, IdPedido ASC",
+                        AND (@Desde IS NULL OR FechaPedido >= @Desde)
+                        AND (@Hasta IS NULL OR FechaPedido <= @Hasta)
+                        AND (@Estado IS NULL OR Estado = @Estado)
+                      ORDER BY IdPedido DESC, Producto ASC",
                     conn))
                 {
                     cmd.Parameters.AddWithValue("@Proveedor", string.IsNullOrWhiteSpace(proveedor) ? DBNull.Value : $"%{proveedor.Trim()}%");
+                    cmd.Parameters.AddWithValue("@Desde", (object?)desde?.Date ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@Hasta", (object?)hasta?.Date ?? DBNull.Value);
+                    cmd.Parameters.AddWithValue("@Estado", string.IsNullOrWhiteSpace(estado) ? DBNull.Value : estado.Trim());
                     await using var reader = await cmd.ExecuteReaderAsync();
                     while (await reader.ReadAsync())
                     {

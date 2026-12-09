@@ -193,7 +193,7 @@
           <select id="gatoEstado" required>
             <option value="Disponible" ${(gato?.estado || "Disponible") === "Disponible" ? "selected" : ""}>Disponible</option>
             <option value="Residente" ${gato?.estado === "Residente" ? "selected" : ""}>Residente</option>
-            <option value="Adoptado" ${gato?.estado === "Adoptado" ? "selected" : ""}>Adoptado</option>
+            ${gato?.estado === "Adoptado" ? `<option value="Adoptado" selected>Adoptado</option>` : ""}
           </select>
         </div>
 

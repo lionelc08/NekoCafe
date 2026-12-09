@@ -7,6 +7,32 @@ namespace NekoCafeAPI.Services;
 
 public class ReservaService
 {
+    // Horario en que el café recibe reservas (el mismo que usa el formulario público).
+    private static readonly TimeSpan HoraApertura = new(9, 0, 0);
+    private static readonly TimeSpan HoraCierre = new(20, 0, 0);
+
+    /// <summary>
+    /// Valida la hora y la fecha de una reserva. Devuelve null si todo está bien, o el mensaje de error.
+    /// exigirFechaFutura: true al crear; false al editar (para poder cerrar reservas que ya pasaron).
+    /// </summary>
+    public static string? ValidarHorario(string? horaTexto, DateTime fecha, bool exigirFechaFutura, out TimeSpan hora)
+    {
+        if (!TimeSpan.TryParse(horaTexto, CultureInfo.InvariantCulture, out hora))
+            return "La hora debe tener un formato válido (ej. 15:00 o 15:00:00).";
+
+        // TimeSpan acepta duraciones como "3.00:00:00" (3 días); la columna TIME de SQL solo acepta 00:00-23:59.
+        if (hora < TimeSpan.Zero || hora >= TimeSpan.FromDays(1))
+            return "La hora debe estar entre 00:00 y 23:59.";
+
+        if (hora < HoraApertura || hora > HoraCierre)
+            return $"El café recibe reservas de {HoraApertura:hh\\:mm} a {HoraCierre:hh\\:mm}.";
+
+        if (exigirFechaFutura && fecha.Date < DateTime.Today)
+            return "La fecha de reserva no puede ser anterior a hoy.";
+
+        return null;
+    }
+
     private readonly DbConnectionFactory _db;
     private readonly BitacoraService _bitacora;
 
@@ -71,9 +97,10 @@ public class ReservaService
 
     public async Task<(bool Ok, int StatusCode, string Error, ReservaResponseDto? Creada)> CrearAsync(ReservaWriteDto dto, int? idUsuario)
     {
-        if (!TimeSpan.TryParse(dto.Hora, CultureInfo.InvariantCulture, out var horaSpan))
+        var errorHorario = ValidarHorario(dto.Hora, dto.Fecha, exigirFechaFutura: true, out var horaSpan);
+        if (errorHorario != null)
         {
-            return (false, StatusCodes.Status400BadRequest, "La hora debe tener un formato válido (ej. 15:00 o 15:00:00).", null);
+            return (false, StatusCodes.Status400BadRequest, errorHorario, null);
         }
 
         await using var conn = _db.CreateConnection();
@@ -109,9 +136,10 @@ public class ReservaService
 
     public async Task<(bool Ok, int StatusCode, string Error)> ActualizarAsync(int id, ReservaWriteDto dto, int? idUsuario)
     {
-        if (!TimeSpan.TryParse(dto.Hora, CultureInfo.InvariantCulture, out var horaSpan))
+        var errorHorario = ValidarHorario(dto.Hora, dto.Fecha, exigirFechaFutura: false, out var horaSpan);
+        if (errorHorario != null)
         {
-            return (false, StatusCodes.Status400BadRequest, "La hora debe tener un formato válido (ej. 15:00 o 15:00:00).");
+            return (false, StatusCodes.Status400BadRequest, errorHorario);
         }
 
         await using var conn = _db.CreateConnection();

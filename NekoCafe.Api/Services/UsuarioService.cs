@@ -119,6 +119,12 @@ public class UsuarioService
         var nombreCompleto = dto.NombreCompleto.Trim();
         var rol = dto.Rol.Trim();
 
+        // Un admin no puede desactivarse ni quitarse el rol a sí mismo (el sistema podría quedar sin administradores).
+        if (id == idAdmin && (!dto.Activo || !string.Equals(rol, "Admin", StringComparison.OrdinalIgnoreCase)))
+        {
+            return (false, StatusCodes.Status409Conflict, "No puede quitarse el rol de Admin ni desactivar su propio usuario.");
+        }
+
         await using var conn = _db.CreateConnection();
         await conn.OpenAsync();
 

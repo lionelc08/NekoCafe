@@ -54,7 +54,8 @@ function primerError(errors) {
 const escapar = (t) => String(t ?? '').replace(/[&<>"']/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const fotoUrl = (ruta) => ruta ? BASE_IMG + String(ruta).replace(/^\/+/, '') : null;
+// La BD guarda rutas de Windows ("Resources\\Razas\\siames.jpg"); en una URL se usa "/".
+const fotoUrl = (ruta) => ruta ? BASE_IMG + String(ruta).replace(/\\/g, '/').replace(/^\/+/, '') : null;
 
 // Edad y etapa con las mismas reglas que la API
 function mesesDeVida(fechaNacimiento) {
@@ -85,7 +86,8 @@ const sexoTexto = (s) => (s === 'H' ? 'Hembra' : s === 'M' ? 'Macho' : '—');
 
 function avatar(g, i) {
   const url = fotoUrl(g.imagenRuta);
-  const pata = `<span class="pata ${colores[i % 3]}"></span>`;
+  // Comillas simples: este HTML va dentro de onerror="...", que usa comillas dobles.
+  const pata = `<span class='pata ${colores[i % 3]}'></span>`;
   return url
     ? `<div class="avatar"><img src="${escapar(url)}" alt="${escapar(g.nombre)}" loading="lazy" onerror="this.parentElement.innerHTML='${pata.replace(/'/g, "\\'")}'"></div>`
     : `<div class="avatar">${pata}</div>`;

@@ -82,14 +82,10 @@ public class PublicoService
 
     public async Task<(bool Ok, int StatusCode, string Error, ReservaPublicaResponseDto? Creada)> CrearReservaPublicaAsync(ReservaPublicaCreateDto dto)
     {
-        if (!TimeSpan.TryParse(dto.Hora, CultureInfo.InvariantCulture, out var horaSpan))
+        var errorHorario = ReservaService.ValidarHorario(dto.Hora, dto.Fecha, exigirFechaFutura: true, out var horaSpan);
+        if (errorHorario != null)
         {
-            return (false, StatusCodes.Status400BadRequest, "La hora debe tener un formato válido (ej. 15:00 o 15:00:00).", null);
-        }
-
-        if (dto.Fecha.Date < DateTime.Today)
-        {
-            return (false, StatusCodes.Status400BadRequest, "La fecha de reserva no puede ser anterior a hoy.", null);
+            return (false, StatusCodes.Status400BadRequest, errorHorario, null);
         }
 
         var nombre = dto.Nombre.Trim();

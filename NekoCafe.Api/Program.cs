@@ -1,5 +1,6 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
 using NekoCafeAPI.Data;
 using NekoCafeAPI.Services;
@@ -62,6 +63,18 @@ var app = builder.Build();
 
 app.UseCors("NekoCafeWeb");
 app.UseStaticFiles();
+
+// Sirve las imágenes de NekoCafe.Api/Resources en http://localhost:5077/Resources/...
+// (la base de datos guarda rutas como "Resources\Razas\siames.jpg").
+var carpetaResources = Path.Combine(builder.Environment.ContentRootPath, "Resources");
+if (Directory.Exists(carpetaResources))
+{
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        FileProvider = new PhysicalFileProvider(carpetaResources),
+        RequestPath = "/Resources"
+    });
+}
 app.UseAuthentication();
 app.UseAuthorization();
 
