@@ -32,7 +32,7 @@ namespace NekoCafe.Servicios
 
         static ApiClient()
         {
-            string baseUrl = ConfigurationManager.AppSettings["ApiUrl"] ?? "http://localhost:5080/api/";
+            string baseUrl = ConfigurationManager.AppSettings["ApiUrl"] ?? "http://localhost:5077/api/";
             if (!baseUrl.EndsWith("/")) baseUrl += "/";
 
             _http = new HttpClient

@@ -39,20 +39,22 @@
             dgvAlertas.AllowUserToAddRows = false;
             dgvAlertas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvAlertas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvAlertas.Location = new Point(202, 40);
+            dgvAlertas.Location = new Point(162, 32);
+            dgvAlertas.Margin = new Padding(2);
             dgvAlertas.MultiSelect = false;
             dgvAlertas.Name = "dgvAlertas";
             dgvAlertas.ReadOnly = true;
             dgvAlertas.RowHeadersWidth = 62;
             dgvAlertas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvAlertas.Size = new Size(360, 225);
+            dgvAlertas.Size = new Size(288, 180);
             dgvAlertas.TabIndex = 0;
             // 
             // btnRefrescar
             // 
-            btnRefrescar.Location = new Point(231, 356);
+            btnRefrescar.Location = new Point(185, 285);
+            btnRefrescar.Margin = new Padding(2);
             btnRefrescar.Name = "btnRefrescar";
-            btnRefrescar.Size = new Size(112, 34);
+            btnRefrescar.Size = new Size(90, 27);
             btnRefrescar.TabIndex = 1;
             btnRefrescar.Text = "Refrescar";
             btnRefrescar.UseVisualStyleBackColor = true;
@@ -60,22 +62,24 @@
             // 
             // btnMarcarLeida
             // 
-            btnMarcarLeida.Location = new Point(391, 356);
+            btnMarcarLeida.Location = new Point(313, 285);
+            btnMarcarLeida.Margin = new Padding(2);
             btnMarcarLeida.Name = "btnMarcarLeida";
-            btnMarcarLeida.Size = new Size(155, 34);
+            btnMarcarLeida.Size = new Size(124, 27);
             btnMarcarLeida.TabIndex = 2;
             btnMarcarLeida.Text = "Marcar Leída";
             btnMarcarLeida.UseVisualStyleBackColor = true;
-            btnMarcarLeida.Click += btnMarcarLeida_Click;
+            btnMarcarLeida.Visible = false;
             // 
             // FrmAlertas
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(640, 360);
             Controls.Add(btnMarcarLeida);
             Controls.Add(btnRefrescar);
             Controls.Add(dgvAlertas);
+            Margin = new Padding(2);
             Name = "FrmAlertas";
             Text = "FrmAlertas";
             Load += FrmAlertas_Load;

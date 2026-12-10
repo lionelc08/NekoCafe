@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 
 namespace NekoCafe
 {
@@ -6,9 +7,12 @@ namespace NekoCafe
     {
         public int IdPedido { get; set; }
         public int IdProducto { get; set; }
+
+        [JsonPropertyName("productoNombre")]
+        public string NombreProducto { get; set; } = "";
+
         public int Cantidad { get; set; }
         public decimal CostoUnitario { get; set; }
-        public string NombreProducto { get; set; }
         public decimal Subtotal => Cantidad * CostoUnitario;
     }
 }

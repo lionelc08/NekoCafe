@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             menuStrip2 = new MenuStrip();
             mnuGatos = new ToolStripMenuItem();
             mnuClientes = new ToolStripMenuItem();
@@ -40,7 +41,10 @@
             mnuSesion = new ToolStripMenuItem();
             mnuCerrarSesion = new ToolStripMenuItem();
             mnuSalir = new ToolStripMenuItem();
+            mnuMatch = new ToolStripMenuItem();
             lblBienvenida = new Label();
+            lblAlertas = new ToolStripMenuItem();
+            tmrAlertas = new System.Windows.Forms.Timer(components);
             menuStrip2.SuspendLayout();
             SuspendLayout();
             // 
@@ -48,11 +52,11 @@
             // 
             menuStrip2.Font = new Font("Arial", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             menuStrip2.ImageScalingSize = new Size(20, 20);
-            menuStrip2.Items.AddRange(new ToolStripItem[] { mnuGatos, mnuClientes, mnuAdopciones, mnuReservas, mnuInventario, mnuAdministracion, mnuSesion });
+            menuStrip2.Items.AddRange(new ToolStripItem[] { mnuGatos, mnuClientes, mnuAdopciones, mnuReservas, mnuInventario, mnuAdministracion, mnuSesion, mnuMatch, lblAlertas });
             menuStrip2.LayoutStyle = ToolStripLayoutStyle.HorizontalStackWithOverflow;
             menuStrip2.Location = new Point(0, 0);
             menuStrip2.Name = "menuStrip2";
-            menuStrip2.Padding = new Padding(376, 2, 0, 2);
+            menuStrip2.Padding = new Padding(320, 2, 0, 2);
             menuStrip2.Size = new Size(1544, 31);
             menuStrip2.TabIndex = 1;
             menuStrip2.Text = "menuStrip2";
@@ -135,6 +139,13 @@
             mnuSalir.Text = "Salir";
             mnuSalir.Click += mnuSalir_Click;
             // 
+            // mnuMatch
+            // 
+            mnuMatch.Name = "mnuMatch";
+            mnuMatch.Size = new Size(191, 27);
+            mnuMatch.Text = "Match de adopción";
+            mnuMatch.Click += mnuMatch_Click;
+            // 
             // lblBienvenida
             // 
             lblBienvenida.AutoSize = true;
@@ -145,6 +156,19 @@
             lblBienvenida.Size = new Size(95, 18);
             lblBienvenida.TabIndex = 2;
             lblBienvenida.Text = "Bienvenido";
+            // 
+            // lblAlertas
+            // 
+            lblAlertas.Alignment = ToolStripItemAlignment.Right;
+            lblAlertas.Name = "lblAlertas";
+            lblAlertas.Size = new Size(117, 27);
+            lblAlertas.Text = "Alertas (0)";
+            lblAlertas.Click += lblAlertas_Click;
+            // 
+            // tmrAlertas
+            // 
+            tmrAlertas.Enabled = true;
+            tmrAlertas.Interval = 10000;
             // 
             // FrmPrincipal
             // 
@@ -178,5 +202,8 @@
         private ToolStripMenuItem mnuUsuarios;
         private ToolStripMenuItem mnuBitacora;
         private Label lblBienvenida;
+        private ToolStripMenuItem mnuMatch;
+        private ToolStripMenuItem lblAlertas;
+        private System.Windows.Forms.Timer tmrAlertas;
     }
 }

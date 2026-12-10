@@ -187,7 +187,7 @@ namespace NekoCafe
                 txtNombre.Text = fila.Cells["NombreCompleto"].Value.ToString();
                 txtCedula.Text = fila.Cells["Cedula"].Value.ToString();
                 txtTelefono.Text = fila.Cells["Telefono"].Value.ToString();
-                txtCorreo.Text = fila.Cells["Correo"].Value.ToString();
+                txtCorreo.Text = dgvClientes.Rows[e.RowIndex].Cells["Correo"].Value?.ToString() ?? "";
             }
         }
 

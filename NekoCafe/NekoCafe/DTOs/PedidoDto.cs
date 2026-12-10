@@ -11,5 +11,8 @@ namespace NekoCafe.DTOs
         public string Proveedor { get; set; }
         public DateTime FechaPedido { get; set; }
         public string Estado { get; set; }
+        public decimal Total { get; set; }
+
+        public List<DetallePedido> Detalles { get; set; } = new();
     }
 }

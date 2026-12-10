@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -10,18 +10,34 @@ using NekoCafe.Servicios;
 namespace NekoCafe
 {
     public partial class FrmInventario : Form
-    {    
+    {
         private readonly ProductoApi productoApi = new ProductoApi();
         private readonly PedidoApi pedidoApi = new PedidoApi();
         private readonly BitacoraApi bitacoraApi = new BitacoraApi();
         private int? idProductoSel = null;
-        private List<DetallePedido> itemsPedido = new List<DetallePedido>();
+        private readonly List<DetallePedido> itemsPedido = new List<DetallePedido>();
 
         public FrmInventario()
         {
             InitializeComponent();
-            ConstruirInterfaz();   // crea los controles en código
-            ConfigurarEventos();   // Conecta los botones a la lógica
+            InicializarCombosFijos();
+            ConfigurarEventos();
+        }
+
+        private void InicializarCombosFijos()
+        {
+            cboCategoria.Items.Clear();
+            cboCategoria.Items.AddRange(new object[]
+            {
+                "Bebidas", "Postres", "Comida", "Alimento Gatos", "Accesorios", "Juguetes", "Otros"
+            });
+
+            cboFiltroPedido.Items.Clear();
+            cboFiltroPedido.Items.AddRange(new object[]
+            {
+                "Todos", "Pendiente", "Recibido", "Cancelado"
+            });
+            cboFiltroPedido.SelectedIndex = 0;
         }
 
         private void ConfigurarEventos()
@@ -42,7 +58,6 @@ namespace NekoCafe
             dgvPedidos.CellClick += dgvPedidos_CellClick;
             btnRecibirPedido.Click += btnRecibirPedido_Click;
             btnCancelarPedido.Click += btnCancelarPedido_Click;
-            btnCerrar.Click += (s, e) => this.Close();
 
             // Evento Load
             this.Load += async (s, e) =>
@@ -97,7 +112,7 @@ namespace NekoCafe
             dgvProductos.ClearSelection();
         }
 
-        private void dgvProductos_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvProductos_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
             if (dgvProductos.Rows[e.RowIndex].DataBoundItem is ProductoDto p)
@@ -114,13 +129,19 @@ namespace NekoCafe
             }
         }
 
-        private async void btnGuardarProducto_Click(object sender, EventArgs e)
+        private async void btnGuardarProducto_Click(object? sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtNombreProducto.Text)) { MessageBox.Show("Falta el nombre."); return; }
             if (cboCategoria.SelectedIndex < 0) { MessageBox.Show("Falta la categoría."); return; }
             if (!decimal.TryParse(txtPrecio.Text, out decimal precio) || precio <= 0) { MessageBox.Show("Precio inválido."); return; }
 
-            var p = new ProductoDto { Nombre = txtNombreProducto.Text.Trim(), Categoria = cboCategoria.SelectedItem.ToString(), Precio = precio, Stock = (int)nudStock.Value };
+            var p = new ProductoDto
+            {
+                Nombre = txtNombreProducto.Text.Trim(),
+                Categoria = cboCategoria.SelectedItem?.ToString() ?? "",
+                Precio = precio,
+                Stock = (int)nudStock.Value
+            };
             try
             {
                 await productoApi.CrearAsync(p);
@@ -133,13 +154,21 @@ namespace NekoCafe
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
-        private async void btnActualizarProducto_Click(object sender, EventArgs e)
+        private async void btnActualizarProducto_Click(object? sender, EventArgs e)
         {
             if (idProductoSel == null) { MessageBox.Show("Seleccione un producto."); return; }
             if (string.IsNullOrWhiteSpace(txtNombreProducto.Text)) { MessageBox.Show("Falta el nombre."); return; }
+            if (cboCategoria.SelectedIndex < 0) { MessageBox.Show("Falta la categoría."); return; }
             if (!decimal.TryParse(txtPrecio.Text, out decimal precio) || precio <= 0) { MessageBox.Show("Precio inválido."); return; }
 
-            var p = new ProductoDto { IdProducto = idProductoSel.Value, Nombre = txtNombreProducto.Text.Trim(), Categoria = cboCategoria.SelectedItem.ToString(), Precio = precio, Stock = (int)nudStock.Value };
+            var p = new ProductoDto
+            {
+                IdProducto = idProductoSel.Value,
+                Nombre = txtNombreProducto.Text.Trim(),
+                Categoria = cboCategoria.SelectedItem?.ToString() ?? "",
+                Precio = precio,
+                Stock = (int)nudStock.Value
+            };
             try
             {
                 await productoApi.ActualizarAsync(p.IdProducto, p);
@@ -152,7 +181,7 @@ namespace NekoCafe
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
-        private async void btnEliminarProducto_Click(object sender, EventArgs e)
+        private async void btnEliminarProducto_Click(object? sender, EventArgs e)
         {
             if (idProductoSel == null) { MessageBox.Show("Seleccione un producto."); return; }
             if (MessageBox.Show("¿Eliminar el producto?", "Confirmar", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
@@ -168,12 +197,12 @@ namespace NekoCafe
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
-        private void btnAgregarItem_Click(object sender, EventArgs e)
+        private void btnAgregarItem_Click(object? sender, EventArgs e)
         {
             if (cboProducto.SelectedIndex < 0) { MessageBox.Show("Seleccione un producto."); return; }
             if (!decimal.TryParse(txtCosto.Text, out decimal costo) || costo <= 0) { MessageBox.Show("Costo inválido."); return; }
 
-            var prod = (ProductoDto)cboProducto.SelectedItem;
+            var prod = (ProductoDto)cboProducto.SelectedItem!;
             int cant = (int)nudCantidad.Value;
 
             var existente = itemsPedido.FirstOrDefault(i => i.IdProducto == prod.IdProducto);
@@ -184,12 +213,18 @@ namespace NekoCafe
             }
             else
             {
-                itemsPedido.Add(new DetallePedido { IdProducto = prod.IdProducto, NombreProducto = prod.Nombre, Cantidad = cant, CostoUnitario = costo });
+                itemsPedido.Add(new DetallePedido
+                {
+                    IdProducto = prod.IdProducto,
+                    NombreProducto = prod.Nombre,
+                    Cantidad = cant,
+                    CostoUnitario = costo
+                });
             }
             RefrescarDetalle();
         }
 
-        private void btnQuitarItem_Click(object sender, EventArgs e)
+        private void btnQuitarItem_Click(object? sender, EventArgs e)
         {
             if (dgvDetalle.CurrentRow?.DataBoundItem is DetallePedido d)
             {
@@ -210,12 +245,18 @@ namespace NekoCafe
             lblTotal.Text = "Total: " + itemsPedido.Sum(i => i.Subtotal).ToString("N2");
         }
 
-        private async void btnGuardarPedido_Click(object sender, EventArgs e)
+        private async void btnGuardarPedido_Click(object? sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtProveedor.Text)) { MessageBox.Show("Ingrese el proveedor."); return; }
             if (itemsPedido.Count == 0) { MessageBox.Show("Agregue items."); return; }
 
-            var pedido = new PedidoDto { IdUsuario = Sesion.IdUsuario, Proveedor = txtProveedor.Text.Trim(), FechaPedido = dtpFechaPedido.Value.Date };
+            var pedido = new PedidoDto
+            {
+                IdUsuario = Sesion.IdUsuario,
+                Proveedor = txtProveedor.Text.Trim(),
+                FechaPedido = dtpFechaPedido.Value.Date,
+                Detalles = itemsPedido
+            };
             try
             {
                 PedidoDto creado = await pedidoApi.CrearAsync(pedido);
@@ -247,7 +288,7 @@ namespace NekoCafe
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
-        private void dgvPedidos_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvPedidos_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
             if (dgvPedidos.Rows[e.RowIndex].DataBoundItem is PedidoDto p)
@@ -255,10 +296,23 @@ namespace NekoCafe
                 bool pendiente = p.Estado == "Pendiente";
                 btnRecibirPedido.Enabled = pendiente;
                 btnCancelarPedido.Enabled = pendiente;
+
+                dgvDetalle.DataSource = null;
+                if (p.Detalles != null && p.Detalles.Count > 0)
+                {
+                    dgvDetalle.DataSource = p.Detalles.ToList();
+                    if (dgvDetalle.Columns["IdPedido"] != null) dgvDetalle.Columns["IdPedido"]!.Visible = false;
+                    if (dgvDetalle.Columns["IdProducto"] != null) dgvDetalle.Columns["IdProducto"]!.Visible = false;
+                    if (dgvDetalle.Columns["NombreProducto"] != null) dgvDetalle.Columns["NombreProducto"]!.HeaderText = "Producto";
+                    if (dgvDetalle.Columns["CostoUnitario"] != null) dgvDetalle.Columns["CostoUnitario"]!.HeaderText = "Costo";
+                    if (dgvDetalle.Columns["Subtotal"] != null) dgvDetalle.Columns["Subtotal"]!.DefaultCellStyle.Format = "N2";
+                }
+
+                lblTotal.Text = "Total: " + p.Total.ToString("N2");
             }
         }
 
-        private async void btnRecibirPedido_Click(object sender, EventArgs e)
+        private async void btnRecibirPedido_Click(object? sender, EventArgs e)
         {
             if (dgvPedidos.CurrentRow?.DataBoundItem is not PedidoDto p) return;
             if (MessageBox.Show($"¿Recibir el pedido {p.IdPedido}?", "Confirmar", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
@@ -275,7 +329,7 @@ namespace NekoCafe
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
-        private async void btnCancelarPedido_Click(object sender, EventArgs e)
+        private async void btnCancelarPedido_Click(object? sender, EventArgs e)
         {
             if (dgvPedidos.CurrentRow?.DataBoundItem is not PedidoDto p) return;
             if (MessageBox.Show($"¿Cancelar el pedido {p.IdPedido}?", "Confirmar", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
@@ -290,7 +344,7 @@ namespace NekoCafe
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
-        private void FrmInventario_Load(object sender, EventArgs e)
+        private void dgvDetalle_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }

@@ -1,6 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Text.Json.Serialization;
 
 namespace NekoCafe.DTOs
 {
@@ -8,10 +7,21 @@ namespace NekoCafe.DTOs
     {
         public int IdAdopcion { get; set; }
         public int IdGato { get; set; }
-        public string NombreGato { get; set; }
+
+        [JsonPropertyName("gatoNombre")]
+        public string NombreGato { get; set; } = "";
+
         public int IdCliente { get; set; }
-        public string NombreCliente { get; set; }
+
+        [JsonPropertyName("clienteNombre")]
+        public string NombreCliente { get; set; } = "";
+
+        [JsonPropertyName("fecha")]
         public DateTime FechaAdopcion { get; set; }
-        public string Estado { get; set; }
+
+        [JsonPropertyName("estadoGato")]
+        public string Estado { get; set; } = "";
+
+        public string? Observaciones { get; set; }
     }
 }

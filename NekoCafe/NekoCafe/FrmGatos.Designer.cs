@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             lblId = new Label();
             txtId = new TextBox();
             lblNombre = new Label();
@@ -232,14 +232,14 @@
             dgvGatos.Location = new Point(431, 222);
             dgvGatos.Margin = new Padding(3, 4, 3, 4);
             dgvGatos.Name = "dgvGatos";
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = SystemColors.ButtonFace;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = Color.FromArgb(20, 20, 20);
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(235, 175, 175);
-            dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(20, 20, 20);
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvGatos.RowHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.ButtonFace;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(20, 20, 20);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(235, 175, 175);
+            dataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(20, 20, 20);
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvGatos.RowHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvGatos.RowHeadersWidth = 51;
             dgvGatos.Size = new Size(847, 396);
             dgvGatos.TabIndex = 13;

@@ -22,8 +22,6 @@ namespace NekoCafe
             if (btnRefrescar != null)
                 btnRefrescar.Click += btnRefrescar_Click;
 
-            if (btnMarcarLeida != null)
-                btnMarcarLeida.Click += btnMarcarLeida_Click;
         }
 
         private async void FrmAlertas_Load(object sender, EventArgs e)
@@ -44,8 +42,8 @@ namespace NekoCafe
                     dgvAlertas.DataSource = alertas;
 
                     ConfigurarColumnasAlertas();
-                    if (btnMarcarLeida != null)
-                        btnMarcarLeida.Enabled = alertas.Count > 0;
+                    if (btnMarcarLeida != null);
+                    
                 },
                 "Alertas");
         }
@@ -54,47 +52,19 @@ namespace NekoCafe
         {
             if (dgvAlertas.Columns.Count == 0) return;
 
-            if (dgvAlertas.Columns[nameof(AlertaDto.IdAlerta)] != null)
-                dgvAlertas.Columns[nameof(AlertaDto.IdAlerta)].Visible = false;
+            if (dgvAlertas.Columns[nameof(AlertaDto.ReferenciaId)] != null)
+                dgvAlertas.Columns[nameof(AlertaDto.ReferenciaId)]!.Visible = false;
 
             if (dgvAlertas.Columns[nameof(AlertaDto.Tipo)] != null)
-                dgvAlertas.Columns[nameof(AlertaDto.Tipo)].HeaderText = "Tipo";
+                dgvAlertas.Columns[nameof(AlertaDto.Tipo)]!.HeaderText = "Tipo";
+
+            if (dgvAlertas.Columns[nameof(AlertaDto.Severidad)] != null)
+                dgvAlertas.Columns[nameof(AlertaDto.Severidad)]!.HeaderText = "Severidad";
 
             if (dgvAlertas.Columns[nameof(AlertaDto.Mensaje)] != null)
-                dgvAlertas.Columns[nameof(AlertaDto.Mensaje)].HeaderText = "Detalle / Alerta";
-
-            if (dgvAlertas.Columns[nameof(AlertaDto.Fecha)] != null)
-            {
-                dgvAlertas.Columns[nameof(AlertaDto.Fecha)].HeaderText = "Fecha";
-                dgvAlertas.Columns[nameof(AlertaDto.Fecha)].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
-            }
-
-            if (dgvAlertas.Columns[nameof(AlertaDto.Leida)] != null)
-                dgvAlertas.Columns[nameof(AlertaDto.Leida)].HeaderText = "Leída";
+                dgvAlertas.Columns[nameof(AlertaDto.Mensaje)]!.HeaderText = "Detalle / Alerta";
         }
 
-        private async void btnMarcarLeida_Click(object sender, EventArgs e)
-        {
-            if (dgvAlertas.CurrentRow?.DataBoundItem is not AlertaDto seleccionada)
-            {
-                MessageBox.Show(
-                    "Seleccione una alerta de la lista.",
-                    "Selección requerida",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-                return;
-            }
-
-            await UiHelper.EjecutarConCargaAsync(
-                this,
-                new Control[] { btnRefrescar, btnMarcarLeida },
-                async () =>
-                {
-                    await _alertaApi.MarcarLeidaAsync(seleccionada.IdAlerta);
-                    await CargarAlertasAsync();
-                },
-                "Alertas");
-        }
 
         private async void btnRefrescar_Click(object sender, EventArgs e)
         {

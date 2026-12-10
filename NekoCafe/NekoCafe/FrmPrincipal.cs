@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using NekoCafe.Servicios;
 
@@ -12,18 +13,18 @@ namespace NekoCafe
 
     public partial class FrmPrincipal : Form
     {
+        private readonly AlertaApi _alertaApi = new AlertaApi();
         public FrmPrincipal()
         {
             InitializeComponent();
             this.IsMdiContainer = true;
         }
 
-        private void FrmPrincipal_Load(object sender, EventArgs e)
+        private async void FrmPrincipal_Load(object sender, EventArgs e)
         {
-            lblBienvenida.Text = "Bienvenido, " + Sesion.NombreCompleto +
-                                 " (" + Sesion.Rol + ")";
-
+            lblBienvenida.Text = "Bienvenido, " + Sesion.NombreCompleto + " (" + Sesion.Rol + ")";
             mnuAdministracion.Visible = Sesion.EsAdmin;
+            await ActualizarAlertasAsync();
         }
 
         private void AbrirFormulario<T>() where T : Form, new()
@@ -84,7 +85,34 @@ namespace NekoCafe
         {
             AbrirFormulario<FrmBitacora>();
         }
+        private async void tmrAlertas_Tick(object sender, EventArgs e)
+        {
+            await ActualizarAlertasAsync();
+        }
 
+        private void lblAlertas_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario<FrmAlertas>();
+        }
+
+        private void mnuMatch_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario<FrmMatch>();
+        }
+
+        private async Task ActualizarAlertasAsync()
+        {
+            try
+            {
+                int n = await _alertaApi.ObtenerConteoAsync();
+                lblAlertas.Text = $"Alertas ({n})";
+                lblAlertas.ForeColor = n > 0 ? Color.Firebrick : SystemColors.ControlText;
+            }
+            catch
+            {
+                lblAlertas.Text = "Alertas (sin conexión)";
+            }
+        }
 
 
         private async void mnuCerrarSesion_Click(object sender, EventArgs e)
@@ -112,5 +140,7 @@ namespace NekoCafe
         {
 
         }
+
+
     }
 }
